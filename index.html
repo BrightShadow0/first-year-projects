@@ -5,103 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>First-Year Projects · six live panels</title>
 <meta name="description" content="Six beginner coding projects from a YouTube short, rebuilt as live browser panels. Each panel has a moving build view on top and an editable spec below it." />
-<meta name="theme-color" content="#07111d" />
+<meta name="theme-color" content="#131009" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet" />
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root{
-  --bg:#07111d; --bg2:#0a1825; --panel:#0c1c2b; --line:#1c3548; --line2:#254154;
-  --ink:#dce8f0; --dim:#819aaa; --dim2:#668496; --acc:#35c5d6; --acc2:#58c9e8; --warm:#f2b544; --good:#5fd6a4;
-  --mono:'DM Mono',ui-monospace,monospace; --sans:Manrope,system-ui,sans-serif;
+  --bg:#131009; --deep:#0c0906; --surface:#191510; --surface2:#1f1a13;
+  --line:#2e2820; --line2:#463b2c; --line3:#5b4c39;
+  --ink:#ece2cf; --ink-strong:#f7f0e2; --dim:#a89b85; --dim2:#7c7160;
+  --acc:#cf8a4b; --acc-dim:#8a5f34; --err:#d4703f; --good:#9aa86a;
+  --paper:#efe6d3; --paper-ink:#221b13; --paper-line:#d3c6ac; --paper-dim:#7c6a4f;
+  --mono:'DM Mono',ui-monospace,'SFMono-Regular',monospace;
+  --sans:'Inter Tight','Inter',system-ui,-apple-system,sans-serif;
+  --serif:'Newsreader',Georgia,'Bitstream Charter',serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{
   font-family:var(--sans); color:var(--ink); background:var(--bg); min-width:320px;
-  background-image:radial-gradient(ellipse at 50% -18%,#10283a,#07111d 60%);
+  font-size:13px; -webkit-font-smoothing:antialiased;
 }
 button,select,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;background:#102334;border:1px solid var(--line2);border-radius:5px;padding:7px 11px;font-size:10px;letter-spacing:.07em;font-weight:800;text-transform:uppercase;transition:border-color .15s,background .15s,color .15s}
-button:hover{border-color:var(--acc)}
-button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
-a{color:var(--acc2);text-decoration:none}
+button{cursor:pointer;background:transparent;border:1px solid var(--line2);border-radius:0;padding:7px 12px;font:9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);transition:border-color .15s,color .15s,background .15s}
+button:hover{border-color:var(--acc);color:var(--acc)}
+button:focus-visible{outline:1px solid var(--acc);outline-offset:2px}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line2)}
+a:hover{color:var(--acc);border-bottom-color:var(--acc)}
 
 /* ---------- top bar ---------- */
-.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:26px;height:64px;padding:0 3.2%;background:#081522e8;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.logo{display:flex;align-items:center;gap:11px}
-.logo>b{border:1px solid #48bfe0;color:#48bfe0;font:600 19px/1 var(--mono);padding:6px 8px}
-.logo span{display:block;font:800 11px var(--sans);letter-spacing:.18em}
-.logo small{display:block;font:8px var(--mono);color:var(--dim2);margin-top:3px}
-.top nav{display:flex;gap:4px;flex:1;flex-wrap:wrap;overflow:hidden}
-.top nav a{font:9px var(--mono);color:var(--dim);letter-spacing:.06em;padding:6px 7px;border-radius:4px}
-.top nav a:hover{color:var(--acc);background:#0e2233}
-.status{display:flex;align-items:center;gap:7px;font:9px var(--mono);color:var(--dim2);letter-spacing:.08em;white-space:nowrap}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--good);box-shadow:0 0 8px var(--good);animation:pulse 2.4s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:30px;height:62px;padding:0 3.4%;background:var(--bg);border-bottom:1px solid var(--line2)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo>b{border:1px solid var(--line2);color:var(--acc);font:500 17px/1 var(--mono);padding:7px 9px}
+.logo span{display:block;font:600 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-strong)}
+.logo small{display:block;font:8px var(--mono);color:var(--dim2);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.top nav{display:flex;gap:0;flex:1;flex-wrap:wrap;overflow:hidden}
+.top nav a{font:9.5px var(--mono);color:var(--dim);letter-spacing:.08em;padding:5px 0;margin-right:18px;border-bottom:1px solid transparent}
+.top nav a:hover{color:var(--ink-strong);border-bottom-color:var(--acc)}
+.status{display:flex;align-items:center;gap:8px;font:9px var(--mono);color:var(--dim2);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.dot{width:5px;height:5px;background:var(--acc);border-radius:0}
 
 /* ---------- intro ---------- */
-main{max-width:1500px;margin:auto;padding:28px 3.2% 40px}
-.intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.7fr);gap:26px;align-items:end;margin-bottom:26px}
-.intro label,.how label{font:9px var(--mono);letter-spacing:.14em;color:var(--acc)}
-.intro h1{font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.03em;margin:10px 0 12px}
-.intro h1 em{font-style:normal;color:var(--acc2)}
-.intro p{font-size:12.5px;line-height:1.75;color:var(--dim);max-width:70ch;margin:0}
-.how{border:1px solid var(--line);background:linear-gradient(160deg,#0d1d2c,#0a1825);border-radius:7px;padding:16px 18px}
-.how ol{margin:12px 0 0;padding-left:16px;font-size:11px;line-height:1.85;color:var(--dim)}
-.how ol b{color:var(--ink)}
-.how-note{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font:9px/1.7 var(--mono);color:var(--dim2)}
-.how-note b{color:var(--acc)}
+main{max-width:1440px;margin:auto;padding:44px 3.4% 46px}
+.intro{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.75fr);gap:48px;align-items:start;margin-bottom:40px}
+.intro label,.how label{font:9px var(--mono);letter-spacing:.22em;color:var(--acc);text-transform:uppercase}
+.intro h1{font:400 clamp(34px,3.6vw,52px)/1.03 var(--serif);letter-spacing:-.02em;margin:14px 0 18px;color:var(--ink-strong)}
+.intro h1 em{font-style:italic;color:var(--acc)}
+.intro p{font-size:13.5px;line-height:1.8;color:var(--dim);max-width:64ch;margin:0}
+.how{border-top:1px solid var(--line2);padding-top:18px}
+.how ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:h}
+.how ol li{counter-increment:h;position:relative;padding-left:28px;font-size:12px;line-height:1.6;color:var(--dim);margin-bottom:10px}
+.how ol li:before{content:counter(h,decimal-leading-zero);position:absolute;left:0;top:2px;font:9px var(--mono);color:var(--acc);letter-spacing:.1em}
+.how ol b{color:var(--ink);font-weight:600}
+.how-note{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font:9px/1.7 var(--mono);color:var(--dim2);letter-spacing:.05em}
+.how-note b{color:var(--ink);font-weight:500}
 
 /* ---------- panel shell ---------- */
-.panel{position:relative;margin-bottom:20px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(155deg,#0d1d2c,#0a1825);box-shadow:0 16px 44px #0003;padding:14px 16px 16px}
-.panel-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
-.ph-left{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1}
-.ph-left .idx{font:500 10px var(--mono);color:var(--acc);letter-spacing:.1em}
-.ph-left h2{font-size:15px;margin:0;letter-spacing:-.01em;white-space:nowrap}
-.ph-left .lang{font:9px var(--mono);letter-spacing:.07em;color:#0a1825;background:var(--acc);border-radius:3px;padding:2px 6px;white-space:nowrap}
-.ph-left .tag{font:9px var(--mono);color:var(--dim2);letter-spacing:.05em;white-space:nowrap}
-.layout-ctl{display:flex;gap:0;border:1px solid var(--line2);border-radius:5px;overflow:hidden;background:#0a1a29;flex:none}
-.layout-ctl button{border:0;border-radius:0;background:transparent;color:var(--dim);padding:6px 10px;font-size:9px;letter-spacing:.08em}
-.layout-ctl button+button{border-left:1px solid var(--line2)}
-.layout-ctl button.on{background:#174052;color:#7fe3ee}
-.layout-ctl button:hover{color:var(--acc2)}
+.panel{position:relative;margin-bottom:22px;border:1px solid var(--line);border-radius:0;background:var(--surface);padding:0}
+.panel-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0;padding:15px 18px;border-bottom:1px solid var(--line)}
+.ph-left{display:flex;align-items:baseline;gap:12px;min-width:0;flex:1}
+.ph-left .idx{font:9px var(--mono);color:var(--acc);letter-spacing:.14em}
+.ph-left h2{font:500 19px/1.15 var(--serif);margin:0;letter-spacing:-.01em;color:var(--ink-strong);white-space:nowrap}
+.ph-left .lang{font:8.5px var(--mono);letter-spacing:.12em;color:var(--acc);background:transparent;border:1px solid var(--acc-dim);border-radius:0;padding:3px 7px;white-space:nowrap;text-transform:uppercase}
+.ph-left .tag{font:8.5px var(--mono);color:var(--dim2);letter-spacing:.1em;white-space:nowrap;text-transform:uppercase}
+.layout-ctl{display:flex;gap:20px;border:0;background:none;flex:none}
+.layout-ctl button{border:0;border-radius:0;background:transparent;color:var(--dim2);padding:3px 0;font:9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid transparent}
+.layout-ctl button+button{border-left:0}
+.layout-ctl button.on{color:var(--ink-strong);border-bottom-color:var(--acc)}
+.layout-ctl button:hover{color:var(--ink)}
 
-.panel-body{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);grid-template-areas:"build" "work"}
+.panel-body{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"build" "work";padding:16px 18px 18px}
 .panel[data-layout="side"] .panel-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"work build"}
 .build{grid-area:build;min-width:0}
-.work{grid-area:work;min-width:0;display:grid;gap:10px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.work{grid-area:work;min-width:0;display:grid;gap:12px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
 .panel[data-layout="side"] .work{grid-template-columns:minmax(0,1fr);align-content:start}
 
-/* build stage */
-.stage{position:relative;border:1px solid var(--line);border-radius:6px;background:radial-gradient(ellipse at 50% 0%,#0e2537,#08151f 70%);overflow:hidden;height:290px;display:flex;flex-direction:column}
-.panel[data-layout="side"] .stage{height:430px}
-.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;border-bottom:1px solid #173044;font:9px var(--mono);color:var(--dim2);letter-spacing:.06em;flex:none}
-.stage-bar .live{color:var(--acc);display:flex;align-items:center;gap:6px}
-.stage-bar .live i{width:5px;height:5px;border-radius:50%;background:var(--acc);animation:pulse 1.8s infinite}
+/* ---------- build stage ---------- */
+.stage{position:relative;border:1px solid var(--line);border-radius:0;background:var(--deep);overflow:hidden;height:300px;display:flex;flex-direction:column}
+.panel[data-layout="side"] .stage{height:468px}
+.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;border-bottom:1px solid var(--line);font:9px var(--mono);color:var(--dim2);letter-spacing:.1em;text-transform:uppercase;flex:none}
+.stage-bar .live{color:var(--acc);display:flex;align-items:center;gap:7px}
+.stage-bar .live i{width:5px;height:5px;background:var(--acc)}
 .stage-inner{position:relative;flex:1;min-height:0;overflow:hidden}
-.stage-foot{flex:none;display:flex;gap:14px;flex-wrap:wrap;padding:7px 10px;border-top:1px solid #173044;font:9px var(--mono);color:var(--dim2)}
-.stage-foot b{color:#a9c4d2;font-weight:500}
+.stage-foot{flex:none;display:flex;gap:18px;flex-wrap:wrap;padding:8px 11px;border-top:1px solid var(--line);font:9px var(--mono);color:var(--dim2);letter-spacing:.08em;text-transform:uppercase}
+.stage-foot b{color:var(--ink);font-weight:500}
 
-/* editor + spec */
-.editor-wrap,.spec{border:1px solid var(--line);border-radius:6px;background:#081522;min-width:0;display:flex;flex-direction:column;overflow:hidden}
-.ew-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;border-bottom:1px solid #173044;font:9px var(--mono);letter-spacing:.08em;color:var(--dim2);flex:none}
+/* ---------- editor + spec ---------- */
+.editor-wrap,.spec{border:1px solid var(--line);border-radius:0;background:var(--surface2);min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.ew-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-bottom:1px solid var(--line);font:9px var(--mono);letter-spacing:.1em;color:var(--dim2);text-transform:uppercase;flex:none}
 .ew-head b{color:var(--acc);font-weight:500}
-textarea.editor{flex:1;width:100%;min-height:132px;resize:vertical;border:0;background:#07121c;color:#cfe4ee;font:11.5px/1.6 var(--mono);padding:10px;outline:none;tab-size:2;white-space:pre;overflow:auto}
-textarea.editor:focus{background:#08151f;box-shadow:inset 0 0 0 1px #1d5a6b}
-.ew-foot{display:flex;align-items:center;gap:8px;padding:6px 9px;border-top:1px solid #173044;flex:none}
-.ew-foot .hint{font:8.5px var(--mono);color:var(--dim2);letter-spacing:.04em;margin-left:auto;text-align:right}
-button.run{background:#168fbd;border-color:#168fbd;color:#061522}
-button.run:hover{background:#2aa6d4;border-color:#2aa6d4}
-button.ghost{background:transparent;color:var(--dim);padding:6px 8px;font-size:9px}
-.spec-body{padding:9px 10px;overflow:auto;font:10px/1.65 var(--mono);color:#9db6c4;white-space:pre-wrap;max-height:200px}
-.spec-body .k{color:var(--acc2)}
-.spec-body .c{color:#5f8494}
+textarea.editor{flex:1;width:100%;min-height:150px;resize:vertical;border:0;background:var(--deep);color:var(--ink);font:11.5px/1.75 var(--mono);padding:12px;outline:none;tab-size:2;white-space:pre;overflow:auto;caret-color:var(--acc)}
+textarea.editor:focus{background:#0a0705;box-shadow:inset 0 0 0 1px var(--line2)}
+.ew-foot{display:flex;align-items:center;gap:8px;padding:8px 11px;border-top:1px solid var(--line);flex:none}
+.ew-foot .hint{font:8.5px var(--mono);color:var(--dim2);letter-spacing:.06em;margin-left:auto;text-align:right}
+button.run{background:var(--acc);border-color:var(--acc);color:#1a1208}
+button.run:hover{background:#e0a063;border-color:#e0a063;color:#1a1208}
+button.ghost{border-color:transparent;color:var(--dim);padding:6px 8px;font-size:9px}
+button.ghost:hover{color:var(--ink)}
+.spec-body{padding:11px 12px;overflow:auto;font:10.5px/1.8 var(--mono);color:var(--dim);white-space:pre-wrap;max-height:230px}
+.spec-body .k{color:var(--acc)}
+.spec-body .c{color:var(--dim2);font-style:italic}
 
-/* fullscreen */
-.panel[data-full="1"]{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;border:0;overflow:hidden;padding:12px 16px 14px;background:linear-gradient(155deg,#0b1a29,#07111d);display:flex;flex-direction:column}
+/* ---------- fullscreen ---------- */
+.panel[data-full="1"]{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;border:0;overflow:hidden;padding:0;background:var(--bg);display:flex;flex-direction:column}
 .panel[data-full="1"] .panel-body{flex:1;min-height:0;grid-template-rows:minmax(0,1fr) auto}
 .panel[data-full="1"][data-layout="side"] .panel-body{grid-template-rows:minmax(0,1fr)}
 .panel[data-full="1"] .build{display:flex;flex-direction:column;min-height:0}
@@ -113,114 +119,146 @@ body.locked{overflow:hidden}
 /* shared small bits */
 .row{display:flex;align-items:center;gap:8px}
 .mut{color:var(--dim2)}
-.pill{font:8.5px var(--mono);letter-spacing:.06em;border:1px solid var(--line2);border-radius:99px;padding:2px 7px;color:var(--dim)}
+.pill{font:8.5px var(--mono);letter-spacing:.08em;border:1px solid var(--line2);border-radius:0;padding:2px 7px;color:var(--dim);text-transform:uppercase}
 
-footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 2px 6px;border-top:1px solid var(--line);margin-top:8px;font:9px var(--mono);color:var(--dim2);letter-spacing:.05em}
+footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:22px 2px 6px;border-top:1px solid var(--line2);margin-top:10px;font:9px var(--mono);color:var(--dim2);letter-spacing:.08em;text-transform:uppercase}
 
-/* ---------- panel 1: word processor ---------- */
-.wp-page{position:absolute;inset:14px 16px;background:#f7f4ee;color:#1d2530;border-radius:3px;padding:16px 18px;overflow:hidden;box-shadow:0 10px 30px #0006;font-size:11.5px;line-height:1.6}
-.wp-page h1,.wp-page h2{font-size:15px;margin:0 0 7px;letter-spacing:-.01em}
-.wp-page p{margin:0 0 7px}
-.wp-page ul{margin:0 0 7px;padding-left:16px}
+/* ---------- panel 01: word processor ---------- */
+.wp-page{position:absolute;inset:16px 18px;background:var(--paper);color:var(--paper-ink);border:1px solid var(--paper-line);border-radius:0;padding:20px 22px;overflow:hidden;font-size:11.5px;line-height:1.7}
+.wp-page h1,.wp-page h2{font:500 17px/1.25 var(--serif);margin:0 0 9px;letter-spacing:-.01em}
+.wp-page p{margin:0 0 9px}
+.wp-page ul{margin:0 0 9px;padding-left:17px}
 .wp-page li{margin:2px 0}
-.wp-page .caret{display:inline-block;width:1px;height:12px;background:#2f7f92;vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
+.wp-page .caret{display:inline-block;width:1px;height:12px;background:var(--acc-dim);vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.wp-page mark{background:#ffe9a8;color:inherit}
-.wp-side{position:absolute;right:12px;top:12px;font:8px var(--mono);color:#2f7f92;letter-spacing:.06em}
+.wp-page mark{background:#f0d9a0;color:inherit}
+.wp-side{position:absolute;right:14px;top:14px;font:8px var(--mono);color:var(--paper-dim);letter-spacing:.14em;text-transform:uppercase}
 
-/* ---------- panel 2: code editor ---------- */
-.ce{position:absolute;inset:0;display:flex;font:11.5px/1.65 var(--mono);overflow:hidden;background:#07121c}
-.ce-gut{flex:none;width:34px;text-align:right;padding:10px 7px 10px 0;color:#3c5a6d;border-right:1px solid #14293a;user-select:none;background:#061019}
-.ce-code{flex:1;min-width:0;padding:10px 12px;overflow:hidden;white-space:pre;color:#c8dee9}
-.tk-kw{color:#7fd7ff}.tk-str{color:#f2c17b}.tk-num{color:#a6e3a1}.tk-com{color:#4f7387;font-style:italic}
-.tk-fn{color:#e7a6f2}.tk-op{color:#8fb6c8}.tk-id{color:#c8dee9}
-.ce-caret{display:inline-block;width:1px;height:13px;background:var(--acc);vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
-.ce-legend{position:absolute;left:10px;bottom:8px;display:flex;gap:10px;font:8px var(--mono);color:#4f7387;letter-spacing:.04em}
+/* ---------- panel 02: code editor + console ---------- */
+.ide{position:absolute;inset:0;display:flex;flex-direction:column;font:11.5px/1.7 var(--mono);background:var(--deep)}
+.ide-top{flex:none;display:flex;align-items:center;gap:10px;padding:7px 9px;border-bottom:1px solid var(--line);background:#100c08}
+.ide-lang{appearance:none;-webkit-appearance:none;background:transparent;border:1px solid var(--line2);border-radius:0;color:var(--ink);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 24px 5px 8px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--dim2) 50%),linear-gradient(135deg,var(--dim2) 50%,transparent 50%);background-position:calc(100% - 13px) 11px,calc(100% - 9px) 11px;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
+.ide-lang:hover{border-color:var(--acc)}
+.ide-lang:focus{outline:1px solid var(--acc);outline-offset:1px}
+.ide-tabs{display:flex;gap:0;flex:1;min-width:0;overflow:hidden}
+.ide-tabs button{border:0;border-bottom:1px solid transparent;background:transparent;color:var(--dim2);font:9px var(--mono);letter-spacing:.06em;padding:5px 9px;text-transform:none;white-space:nowrap}
+.ide-tabs button:hover{color:var(--ink)}
+.ide-tabs button.on{color:var(--ink-strong);border-bottom-color:var(--acc)}
+.ide-run{flex:none;background:var(--acc);border:1px solid var(--acc);color:#1a1208;font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 14px}
+.ide-run:hover{background:#e0a063;border-color:#e0a063;color:#1a1208}
+.ide-run[disabled]{opacity:.45;cursor:default;background:var(--acc-dim);border-color:var(--acc-dim);color:#0c0906}
+.ide-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0}
+.ide-pane{min-width:0;display:flex;min-height:0;border-right:1px solid var(--line)}
+.ide-gut{flex:none;width:36px;text-align:right;padding:10px 8px 10px 0;color:#54493a;border-right:1px solid var(--line);user-select:none;background:#0a0705;white-space:pre;overflow:hidden}
+.ide-code{flex:1;min-width:0;margin:0;padding:10px 12px;overflow:auto;white-space:pre;color:#ddd3c1;tab-size:2}
+.tk-kw{color:#d9a05b}.tk-str{color:#c2b47b}.tk-num{color:#a9b489}.tk-com{color:#6b6153;font-style:italic}
+.tk-fn{color:#d9bfa4}.tk-op{color:#9a8e7b}.tk-id{color:#ddd3c1}
+.ide-caret{display:inline-block;width:1px;height:13px;background:var(--acc);vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
+.ide-out{min-width:0;display:flex;flex-direction:column;background:#0a0705}
+.ide-out-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);font:8.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+.ide-out-head b{color:var(--acc);font-weight:500}
+.ide-console{flex:1;min-height:0;margin:0;padding:10px 12px;overflow:auto;white-space:pre-wrap;word-break:break-word;color:var(--ink);font:10.5px/1.65 var(--mono)}
+.ide-console .sec{display:block;color:var(--dim2);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;margin:10px 0 3px}
+.ide-console .sec:first-child{margin-top:0}
+.ide-console .err{color:var(--err)}
+.ide-console .ok{color:var(--good)}
+.ide-console .meta{color:var(--acc)}
+.ide-console .mute{color:var(--dim2)}
+.ide-stdin{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid var(--line);background:#100c08}
+.ide-stdin label{font:8.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim2);flex:none}
+.ide-stdin input{flex:1;min-width:0;background:var(--deep);border:1px solid var(--line);border-radius:0;color:var(--ink);font:10.5px var(--mono);padding:5px 8px;outline:none}
+.ide-stdin input:focus{border-color:var(--acc-dim)}
+.ide-stdin span{font:8px var(--mono);color:var(--dim2);letter-spacing:.04em}
 
-/* ---------- panel 3: expense tracker ---------- */
-.ex{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:10px;padding:12px}
-.ex-bars{display:flex;align-items:flex-end;gap:9px;height:100%;padding-top:14px;min-width:0}
-.ex-col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
-.ex-bar{width:100%;max-width:44px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#4fd6e6,#1d6d8a);transition:height .45s cubic-bezier(.2,.8,.2,1);min-height:2px;position:relative}
-.ex-bar.hot{background:linear-gradient(180deg,#ffd479,#c98a1e)}
+/* ---------- panel 03: expense tracker ---------- */
+.ex{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:12px;padding:14px}
+.ex-bars{display:flex;align-items:flex-end;gap:10px;height:100%;padding-top:16px;min-width:0}
+.ex-col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.ex-bar{width:100%;max-width:42px;border-radius:0;background:var(--acc-dim);transition:height .45s cubic-bezier(.2,.8,.2,1);min-height:2px;position:relative}
+.ex-bar.hot{background:var(--acc)}
 .ex-lbl{font:8.5px var(--mono);color:var(--dim);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ex-val{font:8.5px var(--mono);color:#a9c4d2}
-.ex-donut{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0}
-.ex-donut svg{width:100%;max-width:150px;height:auto;transform:rotate(-90deg)}
+.ex-val{font:8.5px var(--mono);color:var(--ink)}
+.ex-donut{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0}
+.ex-donut svg{width:100%;max-width:146px;height:auto;transform:rotate(-90deg)}
 .ex-donut circle{transition:stroke-dasharray .45s ease,stroke-dashoffset .45s ease}
-.ex-total{font:500 15px var(--mono);color:#e5f0f4}
-.ex-total small{display:block;font:8px var(--mono);color:var(--dim2);letter-spacing:.1em;text-align:center;margin-top:3px}
+.ex-total{font:500 15px var(--mono);color:var(--ink-strong)}
+.ex-total small{display:block;font:8px var(--mono);color:var(--dim2);letter-spacing:.14em;text-align:center;margin-top:4px;text-transform:uppercase}
 
-/* ---------- panel 4: chatbot ---------- */
-.cb{position:absolute;inset:0;display:flex;flex-direction:column;background:#07121c}
-.cb-log{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
-.msg{max-width:82%;padding:6px 9px;border-radius:9px;font-size:11px;line-height:1.55;animation:rise .25s ease both}
+/* ---------- panel 04: chatbot ---------- */
+.cb{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--deep)}
+.cb-log{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:7px 10px;border-radius:2px;font-size:11.5px;line-height:1.6;animation:rise .25s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.msg.bot{align-self:flex-start;background:#0f2b3d;border:1px solid #1d4a5f;color:#cfe4ee;border-bottom-left-radius:3px}
-.msg.me{align-self:flex-end;background:#17445a;border:1px solid #26657e;color:#e9f6fa;border-bottom-right-radius:3px}
-.msg.sys{align-self:center;font:8px var(--mono);color:var(--dim2);background:none;border:0;letter-spacing:.06em}
-.typing{align-self:flex-start;display:flex;gap:3px;padding:8px 10px;background:#0f2b3d;border:1px solid #1d4a5f;border-radius:9px}
-.typing i{width:4px;height:4px;border-radius:50%;background:var(--acc);animation:dot 1.1s infinite}
+.msg.bot{align-self:flex-start;background:var(--surface2);border:1px solid var(--line);color:var(--ink)}
+.msg.me{align-self:flex-end;background:#2b2216;border:1px solid var(--line2);color:var(--ink-strong)}
+.msg.sys{align-self:center;font:8px var(--mono);color:var(--dim2);background:none;border:0;letter-spacing:.14em;text-transform:uppercase}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:9px 11px;background:var(--surface2);border:1px solid var(--line);border-radius:2px}
+.typing i{width:4px;height:4px;background:var(--acc);animation:dot 1.1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
-.cb-in{flex:none;display:flex;gap:6px;padding:8px;border-top:1px solid #14293a;background:#08151f}
-.cb-in input{flex:1;min-width:0;border:1px solid #1d3a4d;background:#07121c;border-radius:5px;padding:7px 9px;font-size:11px;outline:none}
-.cb-in input:focus{border-color:var(--acc)}
-.cb-chips{display:flex;gap:5px;flex-wrap:wrap;padding:0 8px 8px;background:#08151f}
-.cb-chips button{font-size:8.5px;padding:3px 7px;text-transform:none;letter-spacing:0;color:var(--dim)}
+.cb-in{flex:none;display:flex;gap:8px;padding:9px;border-top:1px solid var(--line);background:#100c08}
+.cb-in input{flex:1;min-width:0;border:1px solid var(--line);background:var(--deep);border-radius:0;padding:7px 9px;font-size:11.5px;outline:none;color:var(--ink)}
+.cb-in input:focus{border-color:var(--acc-dim)}
+.cb-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 9px 9px;background:#100c08}
+.cb-chips button{font-size:9px;padding:3px 8px;text-transform:none;letter-spacing:0;color:var(--dim);border-color:var(--line)}
 
-/* ---------- panel 5: scraper ---------- */
+/* ---------- panel 05: scraper ---------- */
 .sc{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
-.sc-page{overflow:auto;padding:10px;border-right:1px solid #14293a;background:#0a1a29}
-.sc-doc{background:#0f2233;border:1px solid #1d3a4d;border-radius:4px;padding:8px;font-size:10px;color:#a9c4d2}
-.sc-doc h4{margin:0 0 6px;font-size:11px;color:#dce8f0}
-.sc-item{display:flex;justify-content:space-between;gap:8px;padding:4px 5px;border-radius:3px;border:1px solid transparent;transition:background .2s,border-color .2s}
-.sc-item.hit,.sc-doc .hit{border-color:#2f8ea6;background:#12303f;box-shadow:0 0 0 2px #35c5d622}
-.sc-item .nm{color:#cfe4ee}
-.sc-item .pr{font:9px var(--mono);color:var(--warm)}
+.sc-page{overflow:auto;padding:11px;border-right:1px solid var(--line);background:var(--surface)}
+.sc-doc{background:var(--surface2);border:1px solid var(--line);border-radius:0;padding:9px;font-size:10px;color:var(--dim)}
+.sc-doc h4{margin:0 0 7px;font:500 12px var(--serif);color:var(--ink-strong)}
+.sc-item{display:flex;justify-content:space-between;gap:8px;padding:4px 6px;border-radius:0;border:1px solid transparent;transition:background .2s,border-color .2s}
+.sc-item.hit,.sc-doc .hit{border-color:var(--acc-dim);background:#2a2115}
+.sc-item .nm{color:var(--ink)}
+.sc-item .pr{font:9px var(--mono);color:var(--acc)}
 .sc-out{display:flex;flex-direction:column;min-width:0;overflow:hidden}
-.sc-tbl{flex:1;overflow:auto;padding:8px 10px;font:9.5px var(--mono)}
+.sc-tbl{flex:1;overflow:auto;padding:9px 11px;font:9.5px var(--mono)}
 .sc-tbl table{width:100%;border-collapse:collapse}
-.sc-tbl th{text-align:left;color:var(--acc);font-weight:500;padding:3px 6px 5px;border-bottom:1px solid #1d3a4d;letter-spacing:.05em}
-.sc-tbl td{padding:4px 6px;border-bottom:1px solid #12293a;color:#c2d8e4}
+.sc-tbl th{text-align:left;color:var(--acc);font-weight:500;padding:3px 6px 6px;border-bottom:1px solid var(--line2);letter-spacing:.1em;text-transform:uppercase;font-size:8.5px}
+.sc-tbl td{padding:4px 6px;border-bottom:1px solid var(--line);color:var(--ink)}
 .sc-tbl tr.new{animation:flash .5s ease both}
-@keyframes flash{from{background:#12303f}to{background:transparent}}
-.sc-note{flex:none;padding:6px 10px;border-top:1px solid #14293a;font:8.5px var(--mono);color:var(--dim2)}
+@keyframes flash{from{background:#2a2115}to{background:transparent}}
+.sc-note{flex:none;padding:7px 11px;border-top:1px solid var(--line);font:8.5px var(--mono);color:var(--dim2);letter-spacing:.06em}
 
-/* ---------- panel 6: resume ---------- */
-.rs{position:absolute;inset:0;display:flex;justify-content:center;padding:12px;overflow:auto}
-.rs-sheet{width:100%;max-width:330px;background:#fbfaf7;color:#1b232d;border-radius:2px;padding:16px 17px;box-shadow:0 12px 30px #0007;transition:border-color .3s,box-shadow .3s}
-.rs-sheet .rname{font:700 16px/1.2 var(--sans);letter-spacing:-.01em;margin:0}
-.rs-sheet .rrole{font:10px var(--mono);color:#4b6b78;margin:3px 0 9px;letter-spacing:.05em}
-.rs-sheet hr{border:0;border-top:2px solid #1b232d;margin:0 0 9px}
-.rs-sheet .rsec{font:8px var(--mono);letter-spacing:.14em;margin:9px 0 4px;color:#2f7f92}
-.rs-sheet p{margin:0 0 4px;font-size:10px;line-height:1.6}
-.rs-sheet ul{margin:0;padding-left:13px}
-.rs-sheet li{font-size:10px;line-height:1.65}
-.rs-sheet .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
-.rs-sheet .chips span{font:8px var(--mono);border:1px solid #2f7f92;color:#2f7f92;border-radius:99px;padding:1px 6px}
+/* ---------- panel 06: resume ---------- */
+.rs{position:absolute;inset:0;display:flex;justify-content:center;padding:14px;overflow:auto}
+.rs-sheet{width:100%;max-width:330px;background:var(--paper);color:var(--paper-ink);border:1px solid var(--paper-line);border-radius:0;padding:18px 18px;transition:border-color .3s}
+.rs-sheet .rname{font:500 18px/1.2 var(--serif);letter-spacing:-.01em;margin:0;color:var(--paper-ink)}
+.rs-sheet .rrole{font:10px var(--mono);color:var(--paper-dim);margin:4px 0 10px;letter-spacing:.06em}
+.rs-sheet hr{border:0;border-top:2px solid var(--paper-ink);margin:0 0 10px}
+.rs-sheet .rsec{font:8px var(--mono);letter-spacing:.18em;margin:10px 0 5px;color:var(--paper-dim);text-transform:uppercase}
+.rs-sheet p{margin:0 0 5px;font-size:10px;line-height:1.65}
+.rs-sheet ul{margin:0;padding-left:14px}
+.rs-sheet li{font-size:10px;line-height:1.7}
+.rs-sheet .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.rs-sheet .chips span{font:8px var(--mono);border:1px solid var(--paper-dim);color:var(--paper-dim);border-radius:0;padding:1px 6px}
 
 /* ---------- responsive ---------- */
 @media (max-width:1180px){
   .top nav{display:none}
-  .intro{grid-template-columns:minmax(0,1fr)}
+  .intro{grid-template-columns:minmax(0,1fr);gap:28px}
   .panel[data-layout="side"] .panel-body{grid-template-columns:minmax(0,1fr);grid-template-areas:"build" "work"}
   .work{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){
-  .top{height:auto;padding:10px 12px;gap:10px;flex-wrap:wrap}
+  .top{height:auto;padding:12px 14px;gap:12px;flex-wrap:wrap}
   .status{display:none}
-  main{padding:18px 12px 30px}
-  .panel{padding:12px}
-  .stage{height:250px}
+  main{padding:24px 14px 32px}
+  .panel-head{padding:13px 13px}
+  .panel-body{padding:13px}
+  .stage{height:280px}
+  .panel[data-layout="side"] .stage{height:340px}
+  .ide-main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,.9fr)}
+  .ide-pane{border-right:0;border-bottom:1px solid var(--line)}
   .ex{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
   .sc{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr}
-  .sc-page{border-right:0;border-bottom:1px solid #14293a}
+  .sc-page{border-right:0;border-bottom:1px solid var(--line)}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
-
+.ide-console .ln{display:block}
+.ide-target{color:var(--dim2);font-size:8px;letter-spacing:.1em}
 </style>
 </head>
 <body>
@@ -235,7 +273,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
     <div>
       <label>DEMO / SIX PROJECTS</label>
       <h1>Six beginner projects, <em>running in the page</em>.</h1>
-      <p>Each panel is a small working build with its own editable spec underneath. Change the spec, press Run, and the build above redraws. Nothing here calls a server: every panel is implemented in plain browser JavaScript, so the "language" shown next to each editor is a real miniature grammar that the page actually parses.</p>
+      <p>Each panel is a small working build with its own editable spec underneath. Change the spec, press Run, and the build above redraws. Five panels run entirely in browser JavaScript with nothing behind them. The code editor is the exception: its Run button sends the source to a public sandbox, which compiles and runs it and hands back the output, the errors and the exit code.</p>
     </div>
     <div class="how">
       <label>HOW EACH PANEL WORKS</label>
@@ -244,7 +282,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
         <li><b>Editor</b> — the spec or document that drives it.</li>
         <li><b>Language spec</b> — the grammar the editor is parsed with.</li>
       </ol>
-      <div class="how-note">Layout buttons on every panel: <b>Stacked</b>, <b>Side</b>, <b>Full</b>.</div>
+      <div class="how-note">Layout buttons on every panel: <b>Side</b>, <b>Full</b>. Panels open in Side.</div>
     </div>
   </section>
 
@@ -252,7 +290,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
 
   <footer>
     <span>Source list: "Top 5 Beginner Coding Projects You Must Build in First Year" — Cookie Coder</span>
-    <span>Built as a static demo · no backend, no database</span>
+    <span>Static page · no backend · the code editor runs on a public sandbox</span>
   </footer>
 </main>
 <script>
@@ -272,7 +310,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
   function buildShell(d, i) {
     var art = el('article', 'panel');
     art.id = 'p-' + d.id;
-    art.setAttribute('data-layout', 'stacked');
+    art.setAttribute('data-layout', 'side');
     art.setAttribute('data-full', '0');
 
     var head = el('header', 'panel-head');
@@ -286,12 +324,12 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
     var ctl = el('div', 'layout-ctl');
     ctl.setAttribute('role', 'group');
     ctl.setAttribute('aria-label', 'Layout for ' + d.title);
-    [['stacked', 'Stacked'], ['side', 'Side'], ['full', 'Full']].forEach(function (p) {
-      var b = el('button', p[0] === 'stacked' ? 'on' : null, p[1]);
+    [['side', 'Side'], ['full', 'Full']].forEach(function (p) {
+      var b = el('button', p[0] === 'side' ? 'on' : null, p[1]);
       b.type = 'button';
       b.setAttribute('data-l', p[0]);
-      b.setAttribute('aria-pressed', p[0] === 'stacked' ? 'true' : 'false');
-      b.title = p[0] === 'stacked' ? 'Build on top, editor below' : p[0] === 'side' ? 'Editor left, output right' : 'Fill the window';
+      b.setAttribute('aria-pressed', p[0] === 'side' ? 'true' : 'false');
+      b.title = p[0] === 'side' ? 'Editor left, build right' : 'Fill the window';
       ctl.appendChild(b);
     });
     head.appendChild(ctl);
@@ -355,7 +393,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
       setFoot: function (items) { setFoot(s.foot, items); },
       setStatus: function (text, isErr) {
         s.bar.querySelector('.live').innerHTML = '<i></i>' + text;
-        s.bar.querySelector('.live').style.color = isErr ? '#f08a8a' : '';
+        s.bar.querySelector('.live').style.color = isErr ? '#d4703f' : '';
       },
       layout: function () { return s.art.getAttribute('data-layout'); }
     };
@@ -371,12 +409,16 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
           s.ta.style.boxShadow = '';
         } catch (err) {
           ctx.setStatus('spec error', true);
-          s.ta.style.boxShadow = 'inset 0 0 0 1px #a04848';
-          s.foot.innerHTML = '<span style="color:#f0a6a6">' + String(err && err.message ? err.message : err).replace(/</g, '&lt;') + '</span>';
+          s.ta.style.boxShadow = 'inset 0 0 0 1px #7a3a1e';
+          s.foot.innerHTML = '<span style="color:#e0925e">' + String(err && err.message ? err.message : err).replace(/</g, '&lt;') + '</span>';
         }
       };
       if (immediate) go(); else timer = setTimeout(go, 120);
     }
+
+    ctx.getEditor = function () { return s.ta.value; };
+    ctx.setEditor = function (v) { s.ta.value = v; };
+    ctx.reapply = function () { apply(true); };
 
     s.ta.addEventListener('input', function () { apply(false); });
     s.ta.addEventListener('keydown', function (e) {
@@ -388,8 +430,8 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
         apply(false);
       }
     });
-    s.run.addEventListener('click', function () { apply(true); s.run.blur(); });
-    s.reset.addEventListener('click', function () { s.ta.value = d.defaultCode; apply(true); });
+    s.run.addEventListener('click', function () { apply(true); s.run.blur(); if (ctx.onRun) ctx.onRun(); });
+    s.reset.addEventListener('click', function () { if (ctx.onReset) { ctx.onReset(); } else { s.ta.value = d.defaultCode; apply(true); } });
 
     // layout buttons
     s.ctl.addEventListener('click', function (e) {
@@ -457,7 +499,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
     return esc(text)
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/_([^_]+)_/g, '<em>$1</em>')
-      .replace(/`([^`]+)`/g, '<code style="font:10px DM Mono,monospace;background:#e9e4d8;padding:0 3px;border-radius:2px">$1</code>');
+      .replace(/`([^`]+)`/g, '<code style="font:10px DM Mono,monospace;background:#e6dcc6;padding:0 3px;border-radius:2px">$1</code>');
   }
 
   function parse(src) {
@@ -539,23 +581,101 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
 })();
 
 /* p-editor.js */
-/* Panel 02 — Code Editor. A real tokenizer highlighting whatever is typed, live. */
+/* Panel 02 — Code Editor. Real tokenizer, and a real run on a public sandbox. */
 (function () {
-  var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
 
-  var RE = new RegExp(
-    '(\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)' +          // 1 comment
-    '|(\'(?:\\\\.|[^\'\\\\])*\'|"(?:\\\\.|[^"\\\\])*"|`(?:\\\\.|[^`\\\\])*`)' + // 2 string
-    '|(\\b\\d+(?:\\.\\d+)?\\b)' +                       // 3 number
-    '|(\\b(?:const|let|var|function|return|if|else|for|while|new|class|import|export|from|of|in|true|false|null|undefined|await|async|typeof|switch|case|break|try|catch)\\b)' + // 4 keyword
-    '|([A-Za-z_$][\\w$]*)(?=\\s*\\()' +                 // 5 call
-    '|([A-Za-z_$][\\w$]*)' +                            // 6 identifier
-    '|([+\\-*/%=<>!&|?:;,.(){}\\[\\]])',                // 7 operator
+  var RUN_URL = 'https://wandbox.org/api/compile.json';
+
+  var LANGS = {
+    py:   { label: 'Python',     tab: 'main.py',   compiler: 'cpython-3.13.18', hint: 'python 3.13' },
+    js:   { label: 'JavaScript', tab: 'main.js',   compiler: 'nodejs-20.17.0', hint: 'node 20' },
+    c:    { label: 'C',          tab: 'main.c',    compiler: 'gcc-13.2.0-c',   hint: 'gcc 13' },
+    cpp:  { label: 'C++',        tab: 'main.cpp',  compiler: 'gcc-13.2.0',     hint: 'g++ 13' },
+    java: { label: 'Java',       tab: 'Main.java', compiler: 'openjdk-jdk-21+35', hint: 'jdk 21' }
+  };
+  var ORDER = ['py', 'js', 'c', 'cpp', 'java'];
+
+  var DEFAULTS = {
+    py:
+      '# python 3.13, run on a public sandbox\n' +
+      'names = ["ada", "grace", "alan"]\n' +
+      '\n' +
+      'for i, name in enumerate(names, 1):\n' +
+      '    print(f"{i}. {name.title()}")\n',
+    js:
+      '// node 20, run on a public sandbox\n' +
+      'const tasks = [\'write\', \'test\', \'ship\'];\n' +
+      '\n' +
+      'tasks.forEach((task, i) => {\n' +
+      '  console.log(`${i + 1}. ${task}`);\n' +
+      '});\n',
+    c:
+      '#include <stdio.h>\n' +
+      '\n' +
+      'int main(void) {\n' +
+      '    int total = 0;\n' +
+      '    for (int i = 1; i <= 10; i++) total += i;\n' +
+      '    printf("sum 1..10 = %d\\n", total);\n' +
+      '    return 0;\n' +
+      '}\n',
+    cpp:
+      '#include <iostream>\n' +
+      '#include <vector>\n' +
+      '\n' +
+      'int main() {\n' +
+      '    std::vector<int> v{3, 1, 4, 1, 5};\n' +
+      '    int total = 0;\n' +
+      '    for (int n : v) total += n;\n' +
+      '    std::cout << "sum = " << total << std::endl;\n' +
+      '}\n',
+    java:
+      '// compiled as prog.java on the sandbox, so the class stays Main\n' +
+      'class Main {\n' +
+      '    public static void main(String[] args) {\n' +
+      '        int total = 0;\n' +
+      '        for (int i = 1; i <= 10; i++) total += i;\n' +
+      '        System.out.println("sum 1..10 = " + total);\n' +
+      '    }\n' +
+      '}\n'
+  };
+
+  var RE_JS = new RegExp(
+    '(\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)' +
+    '|(\'(?:\\\\.|[^\'\\\\])*\'|"(?:\\\\.|[^"\\\\])*"|`(?:\\\\.|[^`\\\\])*`)' +
+    '|(\\b\\d+(?:\\.\\d+)?\\b)' +
+    '|(\\b(?:const|let|var|function|return|if|else|for|while|new|class|import|export|from|of|in|true|false|null|undefined|await|async|typeof|switch|case|break|try|catch)\\b)' +
+    '|([A-Za-z_$][\\w$]*)(?=\\s*\\()' +
+    '|([A-Za-z_$][\\w$]*)' +
+    '|([+\\-*/%=<>!&|?:;,.(){}\\[\\]])',
     'g'
   );
 
+  var RE_PY = new RegExp(
+    '(#[^\\n]*)' +
+    '|((?:\'\'\'[\\s\\S]*?\'\'\')|(?:"""[\\s\\S]*?""")|\'(?:\\\\.|[^\'\\\\])*\'|"(?:\\\\.|[^"\\\\])*")' +
+    '|(\\b\\d+(?:\\.\\d+)?\\b)' +
+    '|(\\b(?:def|return|if|elif|else|for|while|in|not|and|or|import|from|as|class|with|try|except|finally|lambda|yield|pass|break|continue|True|False|None|is)\\b)' +
+    '|([A-Za-z_][\\w]*)(?=\\s*\\()' +
+    '|([A-Za-z_][\\w]*)' +
+    '|([+\\-*/%=<>!&|?:;,.(){}\\[\\]])',
+    'g'
+  );
+
+  var RE_C = new RegExp(
+    '(\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/|^[ \\t]*#[ \\t]*\\w[^\\n]*)' +
+    '|(\'(?:\\\\.|[^\'\\\\])*\'|"(?:\\\\.|[^"\\\\])*")' +
+    '|(\\b\\d+(?:\\.\\d+)?[fFlLuU]?\\b)' +
+    '|(\\b(?:int|char|float|double|void|long|short|unsigned|signed|const|static|struct|class|public|private|protected|new|delete|return|if|else|for|while|do|switch|case|break|continue|sizeof|using|namespace|std|bool|true|false|nullptr|import|package|final|String|System|println|include)\\b)' +
+    '|([A-Za-z_][\\w]*)(?=\\s*\\()' +
+    '|([A-Za-z_][\\w]*)' +
+    '|([+\\-*/%=<>!&|?:;,.(){}\\[\\]])',
+    'gm'
+  );
+
   var counts;
-  function highlight(src) {
+  function highlight(src, lang) {
+    var RE = lang === 'py' ? RE_PY : (lang === 'js' ? RE_JS : RE_C);
     counts = { kw: 0, str: 0, num: 0, com: 0, fn: 0, id: 0 };
     var out = '', last = 0, m;
     RE.lastIndex = 0;
@@ -574,52 +694,238 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
     return out;
   }
 
+  function sec(host, label) {
+    var s = document.createElement('span');
+    s.className = 'sec';
+    s.textContent = label;
+    host.appendChild(s);
+  }
+  function line(host, text, cls) {
+    var s = document.createElement('span');
+    s.className = 'ln' + (cls ? ' ' + cls : '');
+    s.textContent = text;
+    host.appendChild(s);
+    return s;
+  }
+
   window.definePanel({
     id: 'editor',
     num: '02',
     title: 'Code Editor',
-    lang: 'HTML · CSS · JS',
-    tag: 'browser build · tokenizer',
-    stageLabel: 'build view · highlighted buffer',
+    lang: 'Python · JS · C · C++ · Java',
+    tag: 'browser build · real runner',
+    stageLabel: 'build view · editor and console',
     editorLabel: 'source',
-    editorHint: 'JavaScript · typed live',
-    specTitle: 'ECMAScript lexical grammar',
+    editorHint: 'runs on the Run button only',
+    specTitle: 'grammars + run rule',
     spec:
-      '<span class="c">// the rules this tokenizer actually implements</span>\n' +
-      '<span class="k">Comment</span>      ::= "//" [^\\n]* | "/*" .*? "*/"\n' +
-      '<span class="k">String</span>       ::= "\'" char* "\'" | \'"\' char* \'"\' | "`" char* "`"\n' +
-      '<span class="k">Number</span>       ::= digit+ ("." digit+)?\n' +
-      '<span class="k">Keyword</span>      ::= const | let | function | return | if | else | ...\n' +
-      '<span class="k">Call</span>         ::= Identifier &lt;followed by "("&gt;\n' +
-      '<span class="k">Identifier</span>   ::= [A-Za-z_$] [A-Za-z0-9_$]*\n' +
-      '<span class="k">Operator</span>     ::= + - * / % = &lt; &gt; ! &amp; | ? : ; , . ( ) { } [ ]\n' +
-      '<span class="c">// no parser and no execution: colouring only, which is</span>\n' +
-      '<span class="c">// what a highlighting editor does before it compiles</span>',
-    defaultCode:
-      '// Type in this box. The buffer above re-highlights as you go.\n' +
-      'const tasks = [\'write\', \'test\', \'ship\'];\n' +
-      'let done = 0;\n' +
-      '\n' +
-      'function tick(name) {\n' +
-      '  done += 1;\n' +
-      '  return `${name} is ${done}/${tasks.length} done`;\n' +
-      '}\n' +
-      '\n' +
-      'tasks.forEach(tick);\n' +
-      '/* try changing a keyword, a number or a string */\n',
+      '<span class="c">// the tokenizer runs in this page; the program does not</span>\n' +
+      '<span class="k">Comment</span>    ::= "//" text | "#" text | "/*" text "*/"\n' +
+      '<span class="k">String</span>     ::= "\'" text "\'" | \'"\' text \'"\' | "`" text "`"\n' +
+      '<span class="k">Number</span>     ::= digit+ ("." digit+)?\n' +
+      '<span class="k">Keyword</span>    ::= def | const | int | class | return | ...\n' +
+      '<span class="k">Call</span>       ::= Identifier &lt;followed by "("&gt;\n' +
+      '<span class="k">Identifier</span> ::= [A-Za-z_] [A-Za-z0-9_]*\n' +
+      '<span class="c">// one file per tab: main.py main.js main.c main.cpp Main.java</span>\n' +
+      '<span class="c">// run = POST the buffer + stdin to wandbox.org, then print</span>\n' +
+      '<span class="c">// stdout, stderr and the exit code exactly as returned</span>\n' +
+      '<span class="c">// never on a keystroke: only the Run button sends anything</span>',
+    defaultCode: DEFAULTS.py,
     build: function (ctx) {
+      var st = ctx.state = { files: {}, active: 'py', runLang: 'py', running: false };
+      ORDER.forEach(function (k) { st.files[k] = DEFAULTS[k]; });
+
+      var tabs = ORDER.map(function (k) {
+        return '<button type="button" role="tab" data-f="' + k + '" aria-selected="' + (k === 'py') + '"' +
+          (k === 'py' ? ' class="on"' : '') + '>' + LANGS[k].tab + '</button>';
+      }).join('');
+      var opts = ORDER.map(function (k) {
+        return '<option value="' + k + '">' + LANGS[k].label + '</option>';
+      }).join('');
+
       ctx.host.innerHTML =
-        '<div class="ce"><div class="ce-gut"></div><div class="ce-code"></div>' +
-        '<div class="ce-legend"><span>keyword</span><span>string</span><span>number</span><span>comment</span><span>call</span></div></div>';
+        '<div class="ide">' +
+          '<div class="ide-top">' +
+            '<select class="ide-lang" aria-label="Runtime language">' + opts + '</select>' +
+            '<div class="ide-tabs" role="tablist" aria-label="Files">' + tabs + '</div>' +
+            '<button class="ide-run" type="button">Run</button>' +
+          '</div>' +
+          '<div class="ide-main">' +
+            '<div class="ide-pane"><div class="ide-gut"></div><pre class="ide-code"></pre></div>' +
+            '<div class="ide-out">' +
+              '<div class="ide-out-head"><span>output · <b>console</b></span><span class="ide-target">' + LANGS.py.compiler + '</span></div>' +
+              '<pre class="ide-console"></pre>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ide-stdin">' +
+            '<label for="ide-stdin">stdin</label>' +
+            '<input id="ide-stdin" type="text" spellcheck="false" placeholder="optional input for programs that read from stdin" />' +
+            '<span>sent with the run</span>' +
+          '</div>' +
+        '</div>';
+
+      var root = ctx.host;
+      var sel = root.querySelector('.ide-lang');
+      var runBtn = root.querySelector('.ide-run');
+      var consoleEl = root.querySelector('.ide-console');
+      var stdinEl = root.querySelector('#ide-stdin');
+      var targetEl = root.querySelector('.ide-target');
+
+      function idle() {
+        consoleEl.innerHTML = '';
+        sec(consoleEl, 'console');
+        line(consoleEl, 'Nothing has run yet. Run sends this buffer and the stdin box to wandbox.org, a public sandbox, and prints what comes back.', 'mute');
+        line(consoleEl, 'This page never executes your code itself.', 'mute');
+      }
+
+      function syncTarget() {
+        targetEl.textContent = LANGS[st.runLang].compiler;
+      }
+
+      function finish() {
+        st.running = false;
+        runBtn.disabled = false;
+        runBtn.textContent = 'Run';
+      }
+
+      function httpProblem(status) {
+        var msg;
+        if (status === 429) msg = 'The sandbox refused the run: too many runs from this network right now (HTTP 429). Wait a minute, then press Run again.';
+        else if (status >= 500) msg = 'The sandbox is not answering properly (HTTP ' + status + '). Nothing was run.';
+        else msg = 'The sandbox refused the run (HTTP ' + status + '). Nothing was run.';
+        sec(consoleEl, 'result');
+        line(consoleEl, msg, 'err');
+      }
+
+      function run(ctx) {
+        if (st.running) return;
+        var L = LANGS[st.runLang];
+        var code = ctx.getEditor();
+        st.files[st.active] = code;
+        st.running = true;
+        runBtn.disabled = true;
+        runBtn.textContent = 'Running';
+
+        consoleEl.innerHTML = '';
+        sec(consoleEl, 'run');
+        line(consoleEl, L.tab + '  ·  ' + L.compiler, 'meta');
+        var waiting = line(consoleEl, 'sent to wandbox.org, waiting for the sandbox…', 'mute');
+
+        var started = Date.now();
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, 60000);
+
+        function render(data, ms) {
+          consoleEl.innerHTML = '';
+          sec(consoleEl, 'run');
+          line(consoleEl, L.tab + '  ·  ' + L.compiler, 'meta');
+
+          var cerr = String(data.compiler_error || '').replace(/\s+$/, '');
+          var cout = String(data.compiler_output || '').replace(/\s+$/, '');
+          var out = String(data.program_output || '').replace(/\s+$/, '');
+          var perr = String(data.program_error || '').replace(/\s+$/, '');
+
+          if (cerr) { sec(consoleEl, 'compile error'); line(consoleEl, cerr, 'err'); }
+          if (cout) { sec(consoleEl, 'compiler output'); line(consoleEl, cout, 'mute'); }
+          if (!cerr) {
+            sec(consoleEl, 'stdout');
+            if (out) line(consoleEl, out); else line(consoleEl, '(no output)', 'mute');
+            if (perr) { sec(consoleEl, 'stderr'); line(consoleEl, perr, 'err'); }
+          }
+          sec(consoleEl, 'result');
+          var ok = String(data.status) === '0';
+          line(consoleEl, 'exit code ' + data.status + '  ·  ' + (ms / 1000).toFixed(1) + 's  ·  ' +
+            (ok ? 'finished cleanly' : 'exited with an error'), ok ? 'ok' : 'err');
+          if (data.signal) line(consoleEl, 'stopped by signal ' + data.signal, 'err');
+          if (data.url) line(consoleEl, data.url, 'mute');
+        }
+
+        fetch(RUN_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            compiler: L.compiler,
+            code: code,
+            stdin: stdinEl.value,
+            'compiler-option-raw': '',
+            'runtime-option-raw': ''
+          }),
+          signal: ctrl.signal
+        }).then(function (res) {
+          return res.text().then(function (body) { return { ok: res.ok, status: res.status, body: body }; });
+        }).then(function (r) {
+          clearTimeout(timer);
+          finish();
+          if (!r.ok) { consoleEl.innerHTML = ''; sec(consoleEl, 'run'); line(consoleEl, L.tab + '  ·  ' + L.compiler, 'meta'); httpProblem(r.status); return; }
+          var data;
+          try { data = JSON.parse(r.body); }
+          catch (e) {
+            consoleEl.innerHTML = '';
+            sec(consoleEl, 'result');
+            line(consoleEl, 'The sandbox answered with something that is not a result. Nothing was run.', 'err');
+            return;
+          }
+          render(data, Date.now() - started);
+        }).catch(function (err) {
+          clearTimeout(timer);
+          finish();
+          consoleEl.innerHTML = '';
+          sec(consoleEl, 'result');
+          if (err && err.name === 'AbortError') {
+            line(consoleEl, 'The run was stopped after 60 seconds: the sandbox never answered. Nothing came back.', 'err');
+          } else {
+            line(consoleEl, 'Could not reach the sandbox from this browser. The request failed (network blocked, offline, or the service is down). Nothing was run.', 'err');
+          }
+        });
+
+        waiting.textContent = waiting.textContent;
+      }
+
+      root.querySelector('.ide-tabs').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-f]');
+        if (!b) return;
+        var k = b.getAttribute('data-f');
+        if (k === st.active) return;
+        st.files[st.active] = ctx.getEditor();
+        st.active = k;
+        st.runLang = k;
+        Array.prototype.forEach.call(root.querySelectorAll('.ide-tabs button'), function (x) {
+          var on = x === b;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        sel.value = k;
+        syncTarget();
+        ctx.setEditor(st.files[k]);
+        ctx.reapply();
+      });
+
+      sel.addEventListener('change', function () {
+        st.runLang = sel.value;
+        syncTarget();
+        ctx.reapply();
+      });
+
+      runBtn.addEventListener('click', function () { run(ctx); });
+
+      ctx.onRun = function () { run(ctx); };
+      ctx.onReset = function () {
+        st.files[st.active] = DEFAULTS[st.active];
+        ctx.setEditor(DEFAULTS[st.active]);
+        ctx.reapply();
+      };
+
+      idle();
     },
     apply: function (code, ctx) {
-      var html = highlight(code);
+      var st = ctx.state;
+      if (st) st.files[st.active] = code;
+      var langKey = st ? st.runLang : 'py';
+
+      var html = highlight(code, langKey);
       var lines = code.replace(/\n$/, '').split('\n');
-      var gut = lines.map(function (_, i) { return i + 1; }).join('\n');
-      ctx.host.querySelector('.ce-gut').textContent = gut;
-      var codeEl = ctx.host.querySelector('.ce-code');
-      codeEl.innerHTML = html + '<span class="ce-caret"></span>';
-      codeEl.style.overflow = 'auto';
+      ctx.host.querySelector('.ide-gut').textContent = lines.map(function (_, i) { return i + 1; }).join('\n');
+      ctx.host.querySelector('.ide-code').innerHTML = html + '<span class="ide-caret"></span>';
 
       var tokens = counts.kw + counts.str + counts.num + counts.com + counts.fn + counts.id;
       ctx.setFoot([
@@ -637,7 +943,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
 /* p-expense.js */
 /* Panel 03 — Expense Tracker. Bar chart + donut that redraw when the numbers change. */
 (function () {
-  var COLORS = ['#4fd6e6', '#7fd7ff', '#f2b544', '#a6e3a1', '#e7a6f2', '#8fb6c8'];
+  var COLORS = ['#cf8a4b', '#a8794a', '#8a6b4e', '#d8c3a1', '#6f6557', '#b99a6e'];
 
   function parse(src) {
     var rows = [], bad = [];
@@ -684,7 +990,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
         '<div class="ex">' +
         '<div class="ex-bars"></div>' +
         '<div class="ex-donut"><svg viewBox="0 0 42 42" aria-hidden="true">' +
-        '<circle cx="21" cy="21" r="15.9" fill="none" stroke="#122b3c" stroke-width="6"></circle>' +
+        '<circle cx="21" cy="21" r="15.9" fill="none" stroke="#2a2318" stroke-width="6"></circle>' +
         '<g class="ex-seg"></g></svg>' +
         '<div class="ex-total"><span class="v">₹0</span><small>TOTAL</small></div></div>' +
         '</div>';
@@ -882,7 +1188,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
 (function () {
   var SAMPLE =
     '<h4>Paper &amp; Pen · demo store</h4>' +
-    '<p class="note" style="font:9px DM Mono,monospace;color:#668496;margin:0 0 8px">A bundled sample page. Nothing is fetched from the network.</p>' +
+    '<p class="note" style="font:9px DM Mono,monospace;color:#7c7160;margin:0 0 8px">A bundled sample page. Nothing is fetched from the network.</p>' +
     '<div class="sc-item"><span class="nm">A5 Notebook</span><span class="pr">₹180</span></div>' +
     '<div class="sc-item"><span class="nm">Gel Pen (pack of 5)</span><span class="pr">₹120</span></div>' +
     '<div class="sc-item"><span class="nm">Desk Lamp</span><span class="pr">₹1,450</span></div>' +
@@ -996,7 +1302,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
 /* Panel 06 — Resume Builder. A key/value block reformats a page live. */
 (function () {
   var THEMES = {
-    cyan: '#2f7f92', amber: '#a8761e', violet: '#6b4fa0', green: '#3d7d55'
+    ink: '#2b2a24', clay: '#8a5a3b', olive: '#5d6244', rust: '#9c4a2a'
   };
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -1038,7 +1344,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
       '           | skills | highlights\n' +
       '<span class="k">value</span>    ::= text | list\n' +
       '<span class="k">list</span>     ::= value ("," value)*\n' +
-      '<span class="c"># theme: cyan | amber | violet | green</span>\n' +
+      '<span class="c"># theme: ink | clay | olive | rust</span>\n' +
       '<span class="c"># density: 0.8 - 1.3 (type scale and spacing)</span>\n' +
       '<span class="c"># the video\'s stack was PHP + MySQL with PDF export; this</span>\n' +
       '<span class="c"># previews the layout in the browser and does not print a PDF</span>',
@@ -1046,7 +1352,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
       'name: Sheldon Menezes\n' +
       'role: Frontend Developer\n' +
       'location: Mumbai, India\n' +
-      'theme: cyan\n' +
+      'theme: ink\n' +
       'density: 1.0\n' +
       'skills: JavaScript, Python, SQL, Git\n' +
       'highlights: Built a browser prompt-injection playground, Shipped a CTF game in a day, Rebuilt a portfolio site and shipped it on Vercel\n',
@@ -1055,7 +1361,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
     },
     apply: function (code, ctx) {
       var p = parse(code), d = p.data;
-      var theme = THEMES[(d.theme || 'cyan').toLowerCase()] || THEMES.cyan;
+      var theme = THEMES[(d.theme || 'ink').toLowerCase()] || THEMES.ink;
       var density = Math.min(1.3, Math.max(0.8, parseFloat(d.density) || 1));
       var skills = list(d.skills);
       var highlights = list(d.highlights);
@@ -1081,7 +1387,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;paddin
 
       ctx.setFoot([
         ['fields', Object.keys(d).length],
-        ['theme', (d.theme || 'cyan')],
+        ['theme', (d.theme || 'ink')],
         ['density', density.toFixed(2)],
         ['skills', skills.length],
         ['highlights', highlights.length],
