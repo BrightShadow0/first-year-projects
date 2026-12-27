@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>First-Year Projects · six live panels</title>
+<meta name="description" content="Six beginner coding projects from a YouTube short, rebuilt as live browser panels. Each panel has a moving build view on top and an editable spec below it." />
+<meta name="theme-color" content="#07111d" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#07111d; --bg2:#0a1825; --panel:#0c1c2b; --line:#1c3548; --line2:#254154;
+  --ink:#dce8f0; --dim:#819aaa; --dim2:#668496; --acc:#35c5d6; --acc2:#58c9e8; --warm:#f2b544; --good:#5fd6a4;
+  --mono:'DM Mono',ui-monospace,monospace; --sans:Manrope,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:var(--sans); color:var(--ink); background:var(--bg); min-width:320px;
+  background-image:radial-gradient(ellipse at 50% -18%,#10283a,#07111d 60%);
+}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#102334;border:1px solid var(--line2);border-radius:5px;padding:7px 11px;font-size:10px;letter-spacing:.07em;font-weight:800;text-transform:uppercase;transition:border-color .15s,background .15s,color .15s}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+a{color:var(--acc2);text-decoration:none}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:26px;height:64px;padding:0 3.2%;background:#081522e8;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:11px}
+.logo>b{border:1px solid #48bfe0;color:#48bfe0;font:600 19px/1 var(--mono);padding:6px 8px}
+.logo span{display:block;font:800 11px var(--sans);letter-spacing:.18em}
+.logo small{display:block;font:8px var(--mono);color:var(--dim2);margin-top:3px}
+.top nav{display:flex;gap:4px;flex:1;flex-wrap:wrap;overflow:hidden}
+.top nav a{font:9px var(--mono);color:var(--dim);letter-spacing:.06em;padding:6px 7px;border-radius:4px}
+.top nav a:hover{color:var(--acc);background:#0e2233}
+.status{display:flex;align-items:center;gap:7px;font:9px var(--mono);color:var(--dim2);letter-spacing:.08em;white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--good);box-shadow:0 0 8px var(--good);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---------- intro ---------- */
+main{max-width:1500px;margin:auto;padding:28px 3.2% 40px}
+.intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.7fr);gap:26px;align-items:end;margin-bottom:26px}
+.intro label,.how label{font:9px var(--mono);letter-spacing:.14em;color:var(--acc)}
+.intro h1{font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.03em;margin:10px 0 12px}
+.intro h1 em{font-style:normal;color:var(--acc2)}
+.intro p{font-size:12.5px;line-height:1.75;color:var(--dim);max-width:70ch;margin:0}
+.how{border:1px solid var(--line);background:linear-gradient(160deg,#0d1d2c,#0a1825);border-radius:7px;padding:16px 18px}
+.how ol{margin:12px 0 0;padding-left:16px;font-size:11px;line-height:1.85;color:var(--dim)}
+.how ol b{color:var(--ink)}
+.how-note{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font:9px/1.7 var(--mono);color:var(--dim2)}
+.how-note b{color:var(--acc)}
+
+/* ---------- panel shell ---------- */
+.panel{position:relative;margin-bottom:20px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(155deg,#0d1d2c,#0a1825);box-shadow:0 16px 44px #0003;padding:14px 16px 16px}
+.panel-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.ph-left{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1}
+.ph-left .idx{font:500 10px var(--mono);color:var(--acc);letter-spacing:.1em}
+.ph-left h2{font-size:15px;margin:0;letter-spacing:-.01em;white-space:nowrap}
+.ph-left .lang{font:9px var(--mono);letter-spacing:.07em;color:#0a1825;background:var(--acc);border-radius:3px;padding:2px 6px;white-space:nowrap}
+.ph-left .tag{font:9px var(--mono);color:var(--dim2);letter-spacing:.05em;white-space:nowrap}
+.layout-ctl{display:flex;gap:0;border:1px solid var(--line2);border-radius:5px;overflow:hidden;background:#0a1a29;flex:none}
+.layout-ctl button{border:0;border-radius:0;background:transparent;color:var(--dim);padding:6px 10px;font-size:9px;letter-spacing:.08em}
+.layout-ctl button+button{border-left:1px solid var(--line2)}
+.layout-ctl button.on{background:#174052;color:#7fe3ee}
+.layout-ctl button:hover{color:var(--acc2)}
+
+.panel-body{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);grid-template-areas:"build" "work"}
+.panel[data-layout="side"] .panel-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"work build"}
+.build{grid-area:build;min-width:0}
+.work{grid-area:work;min-width:0;display:grid;gap:10px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.panel[data-layout="side"] .work{grid-template-columns:minmax(0,1fr);align-content:start}
+
+/* build stage */
+.stage{position:relative;border:1px solid var(--line);border-radius:6px;background:radial-gradient(ellipse at 50% 0%,#0e2537,#08151f 70%);overflow:hidden;height:290px;display:flex;flex-direction:column}
+.panel[data-layout="side"] .stage{height:430px}
+.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;border-bottom:1px solid #173044;font:9px var(--mono);color:var(--dim2);letter-spacing:.06em;flex:none}
+.stage-bar .live{color:var(--acc);display:flex;align-items:center;gap:6px}
+.stage-bar .live i{width:5px;height:5px;border-radius:50%;background:var(--acc);animation:pulse 1.8s infinite}
+.stage-inner{position:relative;flex:1;min-height:0;overflow:hidden}
+.stage-foot{flex:none;display:flex;gap:14px;flex-wrap:wrap;padding:7px 10px;border-top:1px solid #173044;font:9px var(--mono);color:var(--dim2)}
+.stage-foot b{color:#a9c4d2;font-weight:500}
+
+/* editor + spec */
+.editor-wrap,.spec{border:1px solid var(--line);border-radius:6px;background:#081522;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.ew-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;border-bottom:1px solid #173044;font:9px var(--mono);letter-spacing:.08em;color:var(--dim2);flex:none}
+.ew-head b{color:var(--acc);font-weight:500}
+textarea.editor{flex:1;width:100%;min-height:132px;resize:vertical;border:0;background:#07121c;color:#cfe4ee;font:11.5px/1.6 var(--mono);padding:10px;outline:none;tab-size:2;white-space:pre;overflow:auto}
+textarea.editor:focus{background:#08151f;box-shadow:inset 0 0 0 1px #1d5a6b}
+.ew-foot{display:flex;align-items:center;gap:8px;padding:6px 9px;border-top:1px solid #173044;flex:none}
+.ew-foot .hint{font:8.5px var(--mono);color:var(--dim2);letter-spacing:.04em;margin-left:auto;text-align:right}
+button.run{background:#168fbd;border-color:#168fbd;color:#061522}
+button.run:hover{background:#2aa6d4;border-color:#2aa6d4}
+button.ghost{background:transparent;color:var(--dim);padding:6px 8px;font-size:9px}
+.spec-body{padding:9px 10px;overflow:auto;font:10px/1.65 var(--mono);color:#9db6c4;white-space:pre-wrap;max-height:200px}
+.spec-body .k{color:var(--acc2)}
+.spec-body .c{color:#5f8494}
+
+/* fullscreen */
+.panel[data-full="1"]{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;border:0;overflow:hidden;padding:12px 16px 14px;background:linear-gradient(155deg,#0b1a29,#07111d);display:flex;flex-direction:column}
+.panel[data-full="1"] .panel-body{flex:1;min-height:0;grid-template-rows:minmax(0,1fr) auto}
+.panel[data-full="1"][data-layout="side"] .panel-body{grid-template-rows:minmax(0,1fr)}
+.panel[data-full="1"] .build{display:flex;flex-direction:column;min-height:0}
+.panel[data-full="1"] .stage{height:auto;flex:1;min-height:0}
+.panel[data-full="1"] .work{min-height:0}
+.panel[data-full="1"] textarea.editor{min-height:120px;max-height:38vh}
+body.locked{overflow:hidden}
+
+/* shared small bits */
+.row{display:flex;align-items:center;gap:8px}
+.mut{color:var(--dim2)}
+.pill{font:8.5px var(--mono);letter-spacing:.06em;border:1px solid var(--line2);border-radius:99px;padding:2px 7px;color:var(--dim)}
+
+footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 2px 6px;border-top:1px solid var(--line);margin-top:8px;font:9px var(--mono);color:var(--dim2);letter-spacing:.05em}
+
+/* ---------- panel 1: word processor ---------- */
+.wp-page{position:absolute;inset:14px 16px;background:#f7f4ee;color:#1d2530;border-radius:3px;padding:16px 18px;overflow:hidden;box-shadow:0 10px 30px #0006;font-size:11.5px;line-height:1.6}
+.wp-page h1,.wp-page h2{font-size:15px;margin:0 0 7px;letter-spacing:-.01em}
+.wp-page p{margin:0 0 7px}
+.wp-page ul{margin:0 0 7px;padding-left:16px}
+.wp-page li{margin:2px 0}
+.wp-page .caret{display:inline-block;width:1px;height:12px;background:#2f7f92;vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.wp-page mark{background:#ffe9a8;color:inherit}
+.wp-side{position:absolute;right:12px;top:12px;font:8px var(--mono);color:#2f7f92;letter-spacing:.06em}
+
+/* ---------- panel 2: code editor ---------- */
+.ce{position:absolute;inset:0;display:flex;font:11.5px/1.65 var(--mono);overflow:hidden;background:#07121c}
+.ce-gut{flex:none;width:34px;text-align:right;padding:10px 7px 10px 0;color:#3c5a6d;border-right:1px solid #14293a;user-select:none;background:#061019}
+.ce-code{flex:1;min-width:0;padding:10px 12px;overflow:hidden;white-space:pre;color:#c8dee9}
+.tk-kw{color:#7fd7ff}.tk-str{color:#f2c17b}.tk-num{color:#a6e3a1}.tk-com{color:#4f7387;font-style:italic}
+.tk-fn{color:#e7a6f2}.tk-op{color:#8fb6c8}.tk-id{color:#c8dee9}
+.ce-caret{display:inline-block;width:1px;height:13px;background:var(--acc);vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
+.ce-legend{position:absolute;left:10px;bottom:8px;display:flex;gap:10px;font:8px var(--mono);color:#4f7387;letter-spacing:.04em}
+
+/* ---------- panel 3: expense tracker ---------- */
+.ex{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:10px;padding:12px}
+.ex-bars{display:flex;align-items:flex-end;gap:9px;height:100%;padding-top:14px;min-width:0}
+.ex-col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
+.ex-bar{width:100%;max-width:44px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#4fd6e6,#1d6d8a);transition:height .45s cubic-bezier(.2,.8,.2,1);min-height:2px;position:relative}
+.ex-bar.hot{background:linear-gradient(180deg,#ffd479,#c98a1e)}
+.ex-lbl{font:8.5px var(--mono);color:var(--dim);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex-val{font:8.5px var(--mono);color:#a9c4d2}
+.ex-donut{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0}
+.ex-donut svg{width:100%;max-width:150px;height:auto;transform:rotate(-90deg)}
+.ex-donut circle{transition:stroke-dasharray .45s ease,stroke-dashoffset .45s ease}
+.ex-total{font:500 15px var(--mono);color:#e5f0f4}
+.ex-total small{display:block;font:8px var(--mono);color:var(--dim2);letter-spacing:.1em;text-align:center;margin-top:3px}
+
+/* ---------- panel 4: chatbot ---------- */
+.cb{position:absolute;inset:0;display:flex;flex-direction:column;background:#07121c}
+.cb-log{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.msg{max-width:82%;padding:6px 9px;border-radius:9px;font-size:11px;line-height:1.55;animation:rise .25s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.msg.bot{align-self:flex-start;background:#0f2b3d;border:1px solid #1d4a5f;color:#cfe4ee;border-bottom-left-radius:3px}
+.msg.me{align-self:flex-end;background:#17445a;border:1px solid #26657e;color:#e9f6fa;border-bottom-right-radius:3px}
+.msg.sys{align-self:center;font:8px var(--mono);color:var(--dim2);background:none;border:0;letter-spacing:.06em}
+.typing{align-self:flex-start;display:flex;gap:3px;padding:8px 10px;background:#0f2b3d;border:1px solid #1d4a5f;border-radius:9px}
+.typing i{width:4px;height:4px;border-radius:50%;background:var(--acc);animation:dot 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+.cb-in{flex:none;display:flex;gap:6px;padding:8px;border-top:1px solid #14293a;background:#08151f}
+.cb-in input{flex:1;min-width:0;border:1px solid #1d3a4d;background:#07121c;border-radius:5px;padding:7px 9px;font-size:11px;outline:none}
+.cb-in input:focus{border-color:var(--acc)}
+.cb-chips{display:flex;gap:5px;flex-wrap:wrap;padding:0 8px 8px;background:#08151f}
+.cb-chips button{font-size:8.5px;padding:3px 7px;text-transform:none;letter-spacing:0;color:var(--dim)}
+
+/* ---------- panel 5: scraper ---------- */
+.sc{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.sc-page{overflow:auto;padding:10px;border-right:1px solid #14293a;background:#0a1a29}
+.sc-doc{background:#0f2233;border:1px solid #1d3a4d;border-radius:4px;padding:8px;font-size:10px;color:#a9c4d2}
+.sc-doc h4{margin:0 0 6px;font-size:11px;color:#dce8f0}
+.sc-item{display:flex;justify-content:space-between;gap:8px;padding:4px 5px;border-radius:3px;border:1px solid transparent;transition:background .2s,border-color .2s}
+.sc-item.hit,.sc-doc .hit{border-color:#2f8ea6;background:#12303f;box-shadow:0 0 0 2px #35c5d622}
+.sc-item .nm{color:#cfe4ee}
+.sc-item .pr{font:9px var(--mono);color:var(--warm)}
+.sc-out{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.sc-tbl{flex:1;overflow:auto;padding:8px 10px;font:9.5px var(--mono)}
+.sc-tbl table{width:100%;border-collapse:collapse}
+.sc-tbl th{text-align:left;color:var(--acc);font-weight:500;padding:3px 6px 5px;border-bottom:1px solid #1d3a4d;letter-spacing:.05em}
+.sc-tbl td{padding:4px 6px;border-bottom:1px solid #12293a;color:#c2d8e4}
+.sc-tbl tr.new{animation:flash .5s ease both}
+@keyframes flash{from{background:#12303f}to{background:transparent}}
+.sc-note{flex:none;padding:6px 10px;border-top:1px solid #14293a;font:8.5px var(--mono);color:var(--dim2)}
+
+/* ---------- panel 6: resume ---------- */
+.rs{position:absolute;inset:0;display:flex;justify-content:center;padding:12px;overflow:auto}
+.rs-sheet{width:100%;max-width:330px;background:#fbfaf7;color:#1b232d;border-radius:2px;padding:16px 17px;box-shadow:0 12px 30px #0007;transition:border-color .3s,box-shadow .3s}
+.rs-sheet .rname{font:700 16px/1.2 var(--sans);letter-spacing:-.01em;margin:0}
+.rs-sheet .rrole{font:10px var(--mono);color:#4b6b78;margin:3px 0 9px;letter-spacing:.05em}
+.rs-sheet hr{border:0;border-top:2px solid #1b232d;margin:0 0 9px}
+.rs-sheet .rsec{font:8px var(--mono);letter-spacing:.14em;margin:9px 0 4px;color:#2f7f92}
+.rs-sheet p{margin:0 0 4px;font-size:10px;line-height:1.6}
+.rs-sheet ul{margin:0;padding-left:13px}
+.rs-sheet li{font-size:10px;line-height:1.65}
+.rs-sheet .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.rs-sheet .chips span{font:8px var(--mono);border:1px solid #2f7f92;color:#2f7f92;border-radius:99px;padding:1px 6px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .top nav{display:none}
+  .intro{grid-template-columns:minmax(0,1fr)}
+  .panel[data-layout="side"] .panel-body{grid-template-columns:minmax(0,1fr);grid-template-areas:"build" "work"}
+  .work{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .top{height:auto;padding:10px 12px;gap:10px;flex-wrap:wrap}
+  .status{display:none}
+  main{padding:18px 12px 30px}
+  .panel{padding:12px}
+  .stage{height:250px}
+  .ex{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .sc{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr}
+  .sc-page{border-right:0;border-bottom:1px solid #14293a}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><b>6</b><div><span>FIRST-YEAR PANELS</span><small>live builds · editable specs</small></div></div>
+  <nav id="jump" aria-label="Panels"></nav>
+  <div class="status"><span class="dot"></span>static page · no backend</div>
+</header>
+
+<main>
+  <section class="intro">
+    <div>
+      <label>DEMO / SIX PROJECTS</label>
+      <h1>Six beginner projects, <em>running in the page</em>.</h1>
+      <p>Each panel is a small working build with its own editable spec underneath. Change the spec, press Run, and the build above redraws. Nothing here calls a server: every panel is implemented in plain browser JavaScript, so the "language" shown next to each editor is a real miniature grammar that the page actually parses.</p>
+    </div>
+    <div class="how">
+      <label>HOW EACH PANEL WORKS</label>
+      <ol>
+        <li><b>Build view</b> — live and animated, top of the panel.</li>
+        <li><b>Editor</b> — the spec or document that drives it.</li>
+        <li><b>Language spec</b> — the grammar the editor is parsed with.</li>
+      </ol>
+      <div class="how-note">Layout buttons on every panel: <b>Stacked</b>, <b>Side</b>, <b>Full</b>.</div>
+    </div>
+  </section>
+
+  <div id="panels"></div>
+
+  <footer>
+    <span>Source list: "Top 5 Beginner Coding Projects You Must Build in First Year" — Cookie Coder</span>
+    <span>Built as a static demo · no backend, no database</span>
+  </footer>
+</main>
+<script>
+/* core.js */
+/* Panel framework: one shell per project, three layout states, live apply loop. */
+(function () {
+  var defs = (window.PANEL_DEFS = window.PANEL_DEFS || []);
+  window.definePanel = function (d) { defs.push(d); };
+
+  function el(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  function buildShell(d, i) {
+    var art = el('article', 'panel');
+    art.id = 'p-' + d.id;
+    art.setAttribute('data-layout', 'stacked');
+    art.setAttribute('data-full', '0');
+
+    var head = el('header', 'panel-head');
+    var left = el('div', 'ph-left');
+    left.appendChild(el('span', 'idx', d.num || String(i + 1).padStart(2, '0')));
+    left.appendChild(el('h2', null, d.title));
+    left.appendChild(el('span', 'lang', d.lang));
+    if (d.tag) left.appendChild(el('span', 'tag', d.tag));
+    head.appendChild(left);
+
+    var ctl = el('div', 'layout-ctl');
+    ctl.setAttribute('role', 'group');
+    ctl.setAttribute('aria-label', 'Layout for ' + d.title);
+    [['stacked', 'Stacked'], ['side', 'Side'], ['full', 'Full']].forEach(function (p) {
+      var b = el('button', p[0] === 'stacked' ? 'on' : null, p[1]);
+      b.type = 'button';
+      b.setAttribute('data-l', p[0]);
+      b.setAttribute('aria-pressed', p[0] === 'stacked' ? 'true' : 'false');
+      b.title = p[0] === 'stacked' ? 'Build on top, editor below' : p[0] === 'side' ? 'Editor left, output right' : 'Fill the window';
+      ctl.appendChild(b);
+    });
+    head.appendChild(ctl);
+    art.appendChild(head);
+
+    var body = el('div', 'panel-body');
+    var build = el('section', 'build');
+    var stage = el('div', 'stage');
+    var bar = el('div', 'stage-bar');
+    bar.appendChild(el('span', null, d.stageLabel || 'build view'));
+    var live = el('span', 'live', '<i></i>live');
+    bar.appendChild(live);
+    var inner = el('div', 'stage-inner');
+    var foot = el('div', 'stage-foot');
+    stage.appendChild(bar); stage.appendChild(inner); stage.appendChild(foot);
+    build.appendChild(stage);
+    body.appendChild(build);
+
+    var work = el('section', 'work');
+    var ew = el('div', 'editor-wrap');
+    var ewh = el('div', 'ew-head');
+    ewh.appendChild(el('span', null, 'EDITOR · <b>' + (d.editorLabel || 'spec') + '</b>'));
+    ewh.appendChild(el('span', null, d.editorHint || 'plain text'));
+    var ta = document.createElement('textarea');
+    ta.className = 'editor';
+    ta.spellcheck = false;
+    ta.setAttribute('aria-label', d.title + ' editor');
+    ta.value = d.defaultCode;
+    var ewf = el('div', 'ew-foot');
+    var run = el('button', 'run', 'Run');
+    run.type = 'button';
+    var reset = el('button', 'ghost', 'Reset');
+    reset.type = 'button';
+    var hint = el('span', 'hint', 'updates as you type');
+    ewf.appendChild(run); ewf.appendChild(reset); ewf.appendChild(hint);
+    ew.appendChild(ewh); ew.appendChild(ta); ew.appendChild(ewf);
+
+    var spec = el('div', 'spec');
+    var sph = el('div', 'ew-head');
+    sph.appendChild(el('span', null, 'LANGUAGE SPEC · <b>' + (d.specTitle || 'grammar') + '</b>'));
+    sph.appendChild(el('span', null, 'read-only'));
+    var spb = el('div', 'spec-body');
+    spb.innerHTML = d.spec;
+    spec.appendChild(sph); spec.appendChild(spb);
+
+    work.appendChild(ew); work.appendChild(spec);
+    body.appendChild(work);
+    art.appendChild(body);
+    return { art: art, ctl: ctl, inner: inner, foot: foot, ta: ta, run: run, reset: reset, hint: hint, bar: bar };
+  }
+
+  function setFoot(foot, items) {
+    foot.innerHTML = items.map(function (kv) { return '<span>' + kv[0] + ' <b>' + kv[1] + '</b></span>'; }).join('');
+  }
+
+  function mount(d, i) {
+    var s = buildShell(d, i);
+    var ctx = {
+      host: s.inner,
+      panel: s.art,
+      setFoot: function (items) { setFoot(s.foot, items); },
+      setStatus: function (text, isErr) {
+        s.bar.querySelector('.live').innerHTML = '<i></i>' + text;
+        s.bar.querySelector('.live').style.color = isErr ? '#f08a8a' : '';
+      },
+      layout: function () { return s.art.getAttribute('data-layout'); }
+    };
+
+    var timer = null, built = false;
+    function apply(immediate) {
+      clearTimeout(timer);
+      var go = function () {
+        try {
+          if (!built) { d.build(ctx); built = true; }
+          d.apply(s.ta.value, ctx);
+          ctx.setStatus('live', false);
+          s.ta.style.boxShadow = '';
+        } catch (err) {
+          ctx.setStatus('spec error', true);
+          s.ta.style.boxShadow = 'inset 0 0 0 1px #a04848';
+          s.foot.innerHTML = '<span style="color:#f0a6a6">' + String(err && err.message ? err.message : err).replace(/</g, '&lt;') + '</span>';
+        }
+      };
+      if (immediate) go(); else timer = setTimeout(go, 120);
+    }
+
+    s.ta.addEventListener('input', function () { apply(false); });
+    s.ta.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        var st = s.ta.selectionStart, en = s.ta.selectionEnd;
+        s.ta.value = s.ta.value.slice(0, st) + '  ' + s.ta.value.slice(en);
+        s.ta.selectionStart = s.ta.selectionEnd = st + 2;
+        apply(false);
+      }
+    });
+    s.run.addEventListener('click', function () { apply(true); s.run.blur(); });
+    s.reset.addEventListener('click', function () { s.ta.value = d.defaultCode; apply(true); });
+
+    // layout buttons
+    s.ctl.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-l]');
+      if (!b) return;
+      var mode = b.getAttribute('data-l');
+      if (mode === 'full') {
+        var on = s.art.getAttribute('data-full') === '1';
+        s.art.setAttribute('data-full', on ? '0' : '1');
+        document.body.classList.toggle('locked', !on);
+        b.classList.toggle('on', !on);
+        b.textContent = on ? 'Full' : 'Exit';
+        b.setAttribute('aria-pressed', on ? 'false' : 'true');
+        if (!on) s.art.scrollTop = 0;
+        return;
+      }
+      s.art.setAttribute('data-layout', mode);
+      Array.prototype.forEach.call(s.ctl.querySelectorAll('button[data-l]'), function (x) {
+        if (x.getAttribute('data-l') === 'full') return;
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+
+    // re-apply after a layout change so size-dependent builds can redraw
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && s.art.getAttribute('data-full') === '1') {
+        var fb = s.ctl.querySelector('button[data-l="full"]');
+        s.art.setAttribute('data-full', '0');
+        document.body.classList.remove('locked');
+        fb.classList.remove('on');
+        fb.textContent = 'Full';
+        fb.setAttribute('aria-pressed', 'false');
+      }
+    });
+
+    apply(true);
+    return s;
+  }
+
+  function boot() {
+    var host = document.getElementById('panels');
+    var jump = document.getElementById('jump');
+    defs.forEach(function (d, i) {
+      var s = mount(d, i);
+      host.appendChild(s.art);
+      var a = document.createElement('a');
+      a.href = '#p-' + d.id;
+      a.textContent = d.num + ' ' + d.title;
+      jump.appendChild(a);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+/* p-word.js */
+/* Panel 01 — Word Processor. A page that renders a tiny markup language live. */
+(function () {
+  var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+
+  function inline(text) {
+    return esc(text)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/_([^_]+)_/g, '<em>$1</em>')
+      .replace(/`([^`]+)`/g, '<code style="font:10px DM Mono,monospace;background:#e9e4d8;padding:0 3px;border-radius:2px">$1</code>');
+  }
+
+  function parse(src) {
+    var lines = src.replace(/\r/g, '').split('\n');
+    var out = [], list = null;
+    lines.forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) { if (list) { out.push(list); list = null; } return; }
+      if (/^#\s+/.test(line)) {
+        if (list) { out.push(list); list = null; }
+        out.push({ t: 'h', html: inline(line.replace(/^#\s+/, '')) });
+      } else if (/^-\s+/.test(line)) {
+        if (!list) list = { t: 'ul', items: [] };
+        list.items.push(inline(line.replace(/^-\s+/, '')));
+      } else {
+        if (list) { out.push(list); list = null; }
+        out.push({ t: 'p', html: inline(line) });
+      }
+    });
+    if (list) out.push(list);
+    return out;
+  }
+
+  window.definePanel({
+    id: 'word',
+    num: '01',
+    title: 'Word Processor',
+    lang: 'Python',
+    tag: 'browser build · markup page',
+    stageLabel: 'build view · rendered page',
+    editorLabel: 'document',
+    editorHint: 'markup · # heading, - bullet, **bold**',
+    specTitle: 'markup subset',
+    spec:
+      '<span class="c"># the document grammar this page parses</span>\n' +
+      '<span class="k">document</span>   ::= block*\n' +
+      '<span class="k">block</span>      ::= heading | bullet-list | paragraph\n' +
+      '<span class="k">heading</span>    ::= "#" SP text NL\n' +
+      '<span class="k">bullet</span>     ::= "-" SP text NL\n' +
+      '<span class="k">paragraph</span>  ::= text NL\n' +
+      '<span class="k">text</span>       ::= ( word | "**" bold "**" | "_" italic "_" )+\n' +
+      '<span class="c"># blank line closes a bullet list; a heading never joins one</span>\n' +
+      '<span class="c"># the real stack in the video was Python or Java — this page</span>\n' +
+      '<span class="c"># parses the same markup in browser JavaScript instead</span>',
+    defaultCode:
+      '# Quarterly Review\n' +
+      'Written in a text box, rendered as a page.\n' +
+      '**Bold** and _italic_ both work, and `inline code` does too.\n' +
+      '\n' +
+      '- A list item becomes a bullet\n' +
+      '- A second item joins the same list\n' +
+      '\n' +
+      'Add a line starting with # to make a new heading.',
+    build: function (ctx) {
+      ctx.host.innerHTML =
+        '<div class="wp-page"><div class="wp-side">PAGE 1 · LIVE</div><div class="wp-body"></div></div>';
+    },
+    apply: function (code, ctx) {
+      var blocks = parse(code);
+      var body = ctx.host.querySelector('.wp-body');
+      var html = blocks.map(function (b) {
+        if (b.t === 'h') return '<h1>' + b.html + '</h1>';
+        if (b.t === 'ul') return '<ul>' + b.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>';
+        return '<p>' + b.html + '</p>';
+      }).join('');
+      body.innerHTML = html + '<span class="caret"></span>';
+
+      var words = (code.match(/[A-Za-z0-9’\'-]+/g) || []).length;
+      var lines = code.split('\n').length;
+      ctx.setFoot([
+        ['words', words],
+        ['chars', code.length],
+        ['lines', lines],
+        ['blocks', blocks.length],
+        ['reading', Math.max(1, Math.round(words / 200)) + ' min']
+      ]);
+    }
+  });
+})();
+
+/* p-editor.js */
+/* Panel 02 — Code Editor. A real tokenizer highlighting whatever is typed, live. */
+(function () {
+  var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+
+  var RE = new RegExp(
+    '(\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)' +          // 1 comment
+    '|(\'(?:\\\\.|[^\'\\\\])*\'|"(?:\\\\.|[^"\\\\])*"|`(?:\\\\.|[^`\\\\])*`)' + // 2 string
+    '|(\\b\\d+(?:\\.\\d+)?\\b)' +                       // 3 number
+    '|(\\b(?:const|let|var|function|return|if|else|for|while|new|class|import|export|from|of|in|true|false|null|undefined|await|async|typeof|switch|case|break|try|catch)\\b)' + // 4 keyword
+    '|([A-Za-z_$][\\w$]*)(?=\\s*\\()' +                 // 5 call
+    '|([A-Za-z_$][\\w$]*)' +                            // 6 identifier
+    '|([+\\-*/%=<>!&|?:;,.(){}\\[\\]])',                // 7 operator
+    'g'
+  );
+
+  var counts;
+  function highlight(src) {
+    counts = { kw: 0, str: 0, num: 0, com: 0, fn: 0, id: 0 };
+    var out = '', last = 0, m;
+    RE.lastIndex = 0;
+    while ((m = RE.exec(src))) {
+      if (m.index > last) out += esc(src.slice(last, m.index));
+      if (m[1]) { out += '<span class="tk-com">' + esc(m[1]) + '</span>'; counts.com++; }
+      else if (m[2]) { out += '<span class="tk-str">' + esc(m[2]) + '</span>'; counts.str++; }
+      else if (m[3]) { out += '<span class="tk-num">' + m[3] + '</span>'; counts.num++; }
+      else if (m[4]) { out += '<span class="tk-kw">' + m[4] + '</span>'; counts.kw++; }
+      else if (m[5]) { out += '<span class="tk-fn">' + esc(m[5]) + '</span>'; counts.fn++; }
+      else if (m[6]) { out += '<span class="tk-id">' + esc(m[6]) + '</span>'; counts.id++; }
+      else { out += '<span class="tk-op">' + esc(m[7]) + '</span>'; }
+      last = m.index + m[0].length;
+    }
+    out += esc(src.slice(last));
+    return out;
+  }
+
+  window.definePanel({
+    id: 'editor',
+    num: '02',
+    title: 'Code Editor',
+    lang: 'HTML · CSS · JS',
+    tag: 'browser build · tokenizer',
+    stageLabel: 'build view · highlighted buffer',
+    editorLabel: 'source',
+    editorHint: 'JavaScript · typed live',
+    specTitle: 'ECMAScript lexical grammar',
+    spec:
+      '<span class="c">// the rules this tokenizer actually implements</span>\n' +
+      '<span class="k">Comment</span>      ::= "//" [^\\n]* | "/*" .*? "*/"\n' +
+      '<span class="k">String</span>       ::= "\'" char* "\'" | \'"\' char* \'"\' | "`" char* "`"\n' +
+      '<span class="k">Number</span>       ::= digit+ ("." digit+)?\n' +
+      '<span class="k">Keyword</span>      ::= const | let | function | return | if | else | ...\n' +
+      '<span class="k">Call</span>         ::= Identifier &lt;followed by "("&gt;\n' +
+      '<span class="k">Identifier</span>   ::= [A-Za-z_$] [A-Za-z0-9_$]*\n' +
+      '<span class="k">Operator</span>     ::= + - * / % = &lt; &gt; ! &amp; | ? : ; , . ( ) { } [ ]\n' +
+      '<span class="c">// no parser and no execution: colouring only, which is</span>\n' +
+      '<span class="c">// what a highlighting editor does before it compiles</span>',
+    defaultCode:
+      '// Type in this box. The buffer above re-highlights as you go.\n' +
+      'const tasks = [\'write\', \'test\', \'ship\'];\n' +
+      'let done = 0;\n' +
+      '\n' +
+      'function tick(name) {\n' +
+      '  done += 1;\n' +
+      '  return `${name} is ${done}/${tasks.length} done`;\n' +
+      '}\n' +
+      '\n' +
+      'tasks.forEach(tick);\n' +
+      '/* try changing a keyword, a number or a string */\n',
+    build: function (ctx) {
+      ctx.host.innerHTML =
+        '<div class="ce"><div class="ce-gut"></div><div class="ce-code"></div>' +
+        '<div class="ce-legend"><span>keyword</span><span>string</span><span>number</span><span>comment</span><span>call</span></div></div>';
+    },
+    apply: function (code, ctx) {
+      var html = highlight(code);
+      var lines = code.replace(/\n$/, '').split('\n');
+      var gut = lines.map(function (_, i) { return i + 1; }).join('\n');
+      ctx.host.querySelector('.ce-gut').textContent = gut;
+      var codeEl = ctx.host.querySelector('.ce-code');
+      codeEl.innerHTML = html + '<span class="ce-caret"></span>';
+      codeEl.style.overflow = 'auto';
+
+      var tokens = counts.kw + counts.str + counts.num + counts.com + counts.fn + counts.id;
+      ctx.setFoot([
+        ['lines', lines.length],
+        ['tokens', tokens],
+        ['keywords', counts.kw],
+        ['strings', counts.str],
+        ['numbers', counts.num],
+        ['comments', counts.com]
+      ]);
+    }
+  });
+})();
+
+/* p-expense.js */
+/* Panel 03 — Expense Tracker. Bar chart + donut that redraw when the numbers change. */
+(function () {
+  var COLORS = ['#4fd6e6', '#7fd7ff', '#f2b544', '#a6e3a1', '#e7a6f2', '#8fb6c8'];
+
+  function parse(src) {
+    var rows = [], bad = [];
+    src.replace(/\r/g, '').split('\n').forEach(function (raw) {
+      var line = raw.trim();
+      if (!line || line.charAt(0) === '#') return;
+      var m = line.match(/^([A-Za-z][\w \-]*?)\s*[:= ]\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*$/);
+      if (!m) { bad.push(line); return; }
+      rows.push({ label: m[1].trim(), value: parseFloat(m[2].replace(/,/g, '')) });
+    });
+    return { rows: rows, bad: bad };
+  }
+
+  function money(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+  window.definePanel({
+    id: 'expense',
+    num: '03',
+    title: 'Expense Tracker',
+    lang: 'JS + SVG',
+    tag: 'browser build · charts',
+    stageLabel: 'build view · charts',
+    editorLabel: 'records',
+    editorHint: 'one category and amount per line',
+    specTitle: 'record grammar',
+    spec:
+      '<span class="c"># one record per line, blank lines ignored</span>\n' +
+      '<span class="k">record</span>   ::= label separator amount NL\n' +
+      '<span class="k">label</span>    ::= letter (letter | digit | "-" | "_" | SP)*\n' +
+      '<span class="k">separator</span>::= ":" | "=" | SP+\n' +
+      '<span class="k">amount</span>   ::= digit+ ("," digit+)* ("." digit+)?\n' +
+      '<span class="k">comment</span>  ::= "#" text NL\n' +
+      '<span class="c"># a line that does not match is skipped and counted as an error</span>\n' +
+      '<span class="c"># bars scale to the largest record; the donut splits the total</span>',
+    defaultCode:
+      '# category: amount\n' +
+      'rent: 12500\n' +
+      'food: 4300\n' +
+      'travel: 2100\n' +
+      'books: 900\n' +
+      'fun: 1600\n',
+    build: function (ctx) {
+      ctx.host.innerHTML =
+        '<div class="ex">' +
+        '<div class="ex-bars"></div>' +
+        '<div class="ex-donut"><svg viewBox="0 0 42 42" aria-hidden="true">' +
+        '<circle cx="21" cy="21" r="15.9" fill="none" stroke="#122b3c" stroke-width="6"></circle>' +
+        '<g class="ex-seg"></g></svg>' +
+        '<div class="ex-total"><span class="v">₹0</span><small>TOTAL</small></div></div>' +
+        '</div>';
+    },
+    apply: function (code, ctx) {
+      var p = parse(code);
+      var rows = p.rows;
+      var total = rows.reduce(function (a, r) { return a + r.value; }, 0);
+      var max = rows.reduce(function (a, r) { return Math.max(a, r.value); }, 0) || 1;
+      var top = rows.slice().sort(function (a, b) { return b.value - a.value; })[0];
+
+      // bars
+      var bars = ctx.host.querySelector('.ex-bars');
+      bars.innerHTML = rows.map(function (r, i) {
+        var hot = top && r.value === top.value ? ' hot' : '';
+        return '<div class="ex-col"><span class="ex-val">' + money(r.value) + '</span>' +
+          '<div class="ex-bar' + hot + '" style="height:0" data-h="' + (r.value / max * 100) + '" data-i="' + i + '"></div>' +
+          '<span class="ex-lbl" title="' + r.label.replace(/"/g, '') + '">' + r.label + '</span></div>';
+      }).join('');
+
+      // donut segments
+      var g = ctx.host.querySelector('.ex-seg');
+      g.innerHTML = '';
+      var offset = 25; // start at 12 o'clock for a 100-unit circumference
+      rows.forEach(function (r, i) {
+        var pct = total ? (r.value / total) * 100 : 0;
+        var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx', '21'); c.setAttribute('cy', '21'); c.setAttribute('r', '15.9');
+        c.setAttribute('fill', 'none');
+        c.setAttribute('stroke', COLORS[i % COLORS.length]);
+        c.setAttribute('stroke-width', '6');
+        c.setAttribute('stroke-dasharray', '0 100');
+        c.setAttribute('stroke-dashoffset', String(offset));
+        g.appendChild(c);
+        requestAnimationFrame(function () {
+          c.setAttribute('stroke-dasharray', pct.toFixed(2) + ' ' + (100 - pct).toFixed(2));
+        });
+        offset = (offset - pct + 100) % 100;
+      });
+
+      requestAnimationFrame(function () {
+        Array.prototype.forEach.call(bars.querySelectorAll('.ex-bar'), function (b) {
+          b.style.height = b.getAttribute('data-h') + '%';
+        });
+      });
+
+      ctx.host.querySelector('.ex-total .v').textContent = money(total);
+      ctx.setFoot([
+        ['records', rows.length],
+        ['total', money(total)],
+        ['largest', top ? top.label + ' ' + money(top.value) : '—'],
+        ['average', rows.length ? money(total / rows.length) : '—'],
+        ['skipped lines', p.bad.length]
+      ]);
+    }
+  });
+})();
+
+/* p-chat.js */
+/* Panel 04 — Chatbot. Rule-based replies driven entirely by the editor below. */
+(function () {
+  var rules = [], transcript = [], busy = false, refs = {};
+
+  function parse(src) {
+    var out = [], bad = 0;
+    src.replace(/\r/g, '').split('\n').forEach(function (raw) {
+      var line = raw.trim();
+      if (!line || line.charAt(0) === '#') return;
+      var i = line.indexOf('=>');
+      if (i < 0) { bad++; return; }
+      var pat = line.slice(0, i).trim();
+      var rep = line.slice(i + 2).trim();
+      if (!pat || !rep) { bad++; return; }
+      out.push({ pat: pat, rep: rep, re: toRe(pat) });
+    });
+    return { rules: out, bad: bad };
+  }
+
+  function toRe(pat) {
+    var body = pat.split('|').map(function (p) {
+      var t = p.trim().toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\</body>');
+      t = t.replace(/\\\*/g, '.*');
+      return t;
+    }).join('|');
+    return new RegExp(body, 'i');
+  }
+
+  function reply(text) {
+    for (var i = 0; i < rules.length; i++) {
+      if (rules[i].re.test(text)) return rules[i].rep;
+    }
+    return "I don't have a rule for that yet. Add a line like `that => a reply` below and press Run.";
+  }
+
+  function bubble(kind, text) {
+    var d = document.createElement('div');
+    d.className = 'msg ' + kind;
+    d.textContent = text;
+    refs.log.appendChild(d);
+    refs.log.scrollTop = refs.log.scrollHeight;
+    return d;
+  }
+
+  function send(text) {
+    text = (text || '').trim();
+    if (!text || busy) return;
+    busy = true;
+    bubble('me', text);
+    transcript.push(['me', text]);
+    var t = document.createElement('div');
+    t.className = 'typing';
+    t.innerHTML = '<i></i><i></i><i></i>';
+    refs.log.appendChild(t);
+    refs.log.scrollTop = refs.log.scrollHeight;
+    setTimeout(function () {
+      t.remove();
+      var r = reply(text);
+      bubble('bot', r);
+      transcript.push(['bot', r]);
+      busy = false;
+      if (refs.ctx) refs.ctx.setFoot([['rules', rules.length], ['messages', transcript.length], ['engine', 'regex match']]);
+    }, 380);
+    refs.input.value = '';
+  }
+
+  window.definePanel({
+    id: 'chat',
+    num: '04',
+    title: 'Chatbot',
+    lang: 'JS rules',
+    tag: 'browser build · rule engine',
+    stageLabel: 'build view · chat',
+    editorLabel: 'rules',
+    editorHint: 'pattern => reply · first match wins',
+    specTitle: 'rule grammar',
+    spec:
+      '<span class="c"># one rule per line, checked top to bottom</span>\n' +
+      '<span class="k">rule</span>     ::= pattern "=&gt;" reply NL\n' +
+      '<span class="k">pattern</span>  ::= alternative ("|" alternative)*\n' +
+      '<span class="k">alternative</span> ::= word (word | "*")*\n' +
+      '<span class="k">reply</span>    ::= text NL\n' +
+      '<span class="c"># "*" matches any run of characters; matching ignores case</span>\n' +
+      '<span class="c"># the first matching rule answers, so put narrow rules first</span>\n' +
+      '<span class="c"># no rule matches -&gt; the fallback sentence</span>',
+    defaultCode:
+      '# pattern => reply   (first match wins)\n' +
+      'hello|hi|hey => Hey. I am a rule engine wearing a chat bubble.\n' +
+      'price|cost => Nothing here costs anything, it is a static page.\n' +
+      'code => The rules you are editing are the whole program.\n' +
+      'help => Try: hello, price, code, or anything with * in a pattern.\n' +
+      'bye => Bye. Press Run to reload the rules.\n',
+    build: function (ctx) {
+      ctx.host.innerHTML =
+        '<div class="cb">' +
+        '<div class="cb-log"></div>' +
+        '<div class="cb-chips"></div>' +
+        '<div class="cb-in"><input type="text" placeholder="Say something…" aria-label="Message the chatbot" />' +
+        '<button class="run" type="button">Send</button></div>' +
+        '</div>';
+      refs.ctx = ctx;
+      refs.log = ctx.host.querySelector('.cb-log');
+      refs.input = ctx.host.querySelector('.cb-in input');
+      refs.chips = ctx.host.querySelector('.cb-chips');
+      refs.btn = ctx.host.querySelector('.cb-in .run');
+      refs.btn.addEventListener('click', function () { send(refs.input.value); });
+      refs.input.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(refs.input.value); });
+    },
+    apply: function (code, ctx) {
+      var p = parse(code);
+      rules = p.rules;
+      transcript = [];
+      refs.log.innerHTML = '';
+      bubble('sys', rules.length + ' rules loaded');
+      bubble('bot', rules.length ? 'Rules are live. Ask me something.' : 'No rules yet — add one below.');
+      refs.chips.innerHTML = '';
+      rules.filter(function (r) { return r.pat.indexOf('*') < 0; }).slice(0, 4).forEach(function (r) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = r.pat.split('|')[0];
+        b.addEventListener('click', function () { send(r.pat.split('|')[0]); });
+        refs.chips.appendChild(b);
+      });
+      ctx.setFoot([
+        ['rules', rules.length],
+        ['skipped lines', p.bad],
+        ['messages', transcript.length],
+        ['engine', 'regex match']
+      ]);
+    }
+  });
+})();
+
+/* p-scraper.js */
+/* Panel 05 — Web Scraper. CSS selectors run against a bundled sample page. */
+(function () {
+  var SAMPLE =
+    '<h4>Paper &amp; Pen · demo store</h4>' +
+    '<p class="note" style="font:9px DM Mono,monospace;color:#668496;margin:0 0 8px">A bundled sample page. Nothing is fetched from the network.</p>' +
+    '<div class="sc-item"><span class="nm">A5 Notebook</span><span class="pr">₹180</span></div>' +
+    '<div class="sc-item"><span class="nm">Gel Pen (pack of 5)</span><span class="pr">₹120</span></div>' +
+    '<div class="sc-item"><span class="nm">Desk Lamp</span><span class="pr">₹1,450</span></div>' +
+    '<div class="sc-item"><span class="nm">Sticky Notes</span><span class="pr">₹95</span></div>' +
+    '<div class="sc-item"><span class="nm">Mechanical Pencil</span><span class="pr">₹240</span></div>' +
+    '<div class="sc-item"><span class="nm">Marker Set</span><span class="pr">₹310</span></div>' +
+    '<div class="sc-item" style="opacity:.55"><span class="nm">Gift Wrap</span><span class="pr">sold out</span></div>';
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function parseSpec(src) {
+    var rowsSel = null, fields = [], bad = 0;
+    src.replace(/\r/g, '').split('\n').forEach(function (raw) {
+      var line = raw.trim();
+      if (!line || line.charAt(0) === '#') return;
+      var i = line.indexOf('=>');
+      if (i < 0) { bad++; return; }
+      var key = line.slice(0, i).trim().toLowerCase();
+      var sel = line.slice(i + 2).trim();
+      if (!key || !sel) { bad++; return; }
+      if (key === 'rows') rowsSel = sel;
+      else fields.push({ key: key, sel: sel });
+    });
+    return { rowsSel: rowsSel || '.sc-item', fields: fields, bad: bad };
+  }
+
+  window.definePanel({
+    id: 'scraper',
+    num: '05',
+    title: 'Web Scraper',
+    lang: 'Python + BS4',
+    tag: 'browser build · selectors',
+    stageLabel: 'build view · page → table',
+    editorLabel: 'selectors',
+    editorHint: 'field => css selector',
+    specTitle: 'selector subset',
+    spec:
+      '<span class="c"># the mapping grammar this panel reads</span>\n' +
+      '<span class="k">mapping</span> ::= "rows" "=&gt;" selector NL   <span class="c"># the repeated block</span>\n' +
+      '          | field "=&gt;" selector NL    <span class="c"># one column each</span>\n' +
+      '<span class="k">selector</span>::= tag | "." class | "#" id | "[attr]" | selector selector\n' +
+      '<span class="c"># CSS Selectors Level 4 subset, resolved by the browser\'s own</span>\n' +
+      '<span class="c"># querySelectorAll — the same job Beautiful Soup does server-side</span>\n' +
+      '<span class="c"># a field with no match leaves the cell empty instead of failing</span>',
+    defaultCode:
+      '# field => CSS selector\n' +
+      'rows => .sc-item\n' +
+      'name => .nm\n' +
+      'price => .pr\n',
+    build: function (ctx) {
+      ctx.host.innerHTML =
+        '<div class="sc">' +
+        '<div class="sc-page"><div class="sc-doc">' + SAMPLE + '</div></div>' +
+        '<div class="sc-out"><div class="sc-tbl"></div><div class="sc-note">bundled sample · no network</div></div>' +
+        '</div>';
+    },
+    apply: function (code, ctx) {
+      var spec = parseSpec(code);
+      var doc = new DOMParser().parseFromString('<div id="root">' + SAMPLE + '</div>', 'text/html');
+      var root = doc.getElementById('root');
+
+      var errs = [];
+      var rows = [];
+      try { rows = Array.prototype.slice.call(root.querySelectorAll(spec.rowsSel)); }
+      catch (e) { errs.push('rows: ' + spec.rowsSel); }
+
+      var data = rows.map(function (r) {
+        var rec = {};
+        spec.fields.forEach(function (f) {
+          var cell = null;
+          try { cell = r.querySelector(f.sel); } catch (e) { errs.push(f.key + ': ' + f.sel); }
+          rec[f.key] = cell ? cell.textContent.trim() : '';
+        });
+        return rec;
+      });
+
+      // highlight the same blocks in the rendered page
+      var rendered = ctx.host.querySelector('.sc-doc');
+      Array.prototype.forEach.call(rendered.children, function (n) { n.classList.remove('hit'); });
+      try {
+        Array.prototype.forEach.call(rendered.querySelectorAll(spec.rowsSel), function (n) {
+          n.classList.add('hit');
+          n.style.transition = 'background .3s';
+        });
+      } catch (e) {}
+
+      var head = '<tr><th>#</th>' + spec.fields.map(function (f) { return '<th>' + esc(f.key) + '</th>'; }).join('') + '</tr>';
+      var body = data.map(function (rec, i) {
+        return '<tr class="new"><td class="mut">' + (i + 1) + '</td>' +
+          spec.fields.map(function (f) { return '<td>' + (rec[f.key] ? esc(rec[f.key]) : '<span class="mut">—</span>') + '</td>'; }).join('') + '</tr>';
+      }).join('');
+      ctx.host.querySelector('.sc-tbl').innerHTML =
+        '<table><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';
+
+      var cells = data.length * spec.fields.length;
+      var filled = data.reduce(function (a, rec) {
+        return a + spec.fields.filter(function (f) { return rec[f.key]; }).length;
+      }, 0);
+      ctx.setFoot([
+        ['rows found', data.length],
+        ['fields', spec.fields.length],
+        ['cells filled', filled + '/' + cells],
+        ['selector errors', errs.length],
+        ['skipped lines', spec.bad]
+      ]);
+    }
+  });
+})();
+
+/* p-resume.js */
+/* Panel 06 — Resume Builder. A key/value block reformats a page live. */
+(function () {
+  var THEMES = {
+    cyan: '#2f7f92', amber: '#a8761e', violet: '#6b4fa0', green: '#3d7d55'
+  };
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function parse(src) {
+    var data = {}, bad = 0;
+    src.replace(/\r/g, '').split('\n').forEach(function (raw) {
+      var line = raw.trim();
+      if (!line || line.charAt(0) === '#') return;
+      var i = line.indexOf(':');
+      if (i < 0) { bad++; return; }
+      var k = line.slice(0, i).trim().toLowerCase();
+      var v = line.slice(i + 1).trim();
+      if (!k) { bad++; return; }
+      data[k] = v;
+    });
+    return { data: data, bad: bad };
+  }
+
+  function list(v) {
+    return (v || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  window.definePanel({
+    id: 'resume',
+    num: '06',
+    title: 'Resume Builder',
+    lang: 'PHP + MySQL',
+    tag: 'browser build · live reformat',
+    stageLabel: 'build view · preview',
+    editorLabel: 'fields',
+    editorHint: 'key: value · lists use commas',
+    specTitle: 'key/value subset',
+    spec:
+      '<span class="c"># a YAML-shaped subset, parsed line by line</span>\n' +
+      '<span class="k">document</span> ::= entry*\n' +
+      '<span class="k">entry</span>    ::= key ":" SP value NL\n' +
+      '<span class="k">key</span>      ::= name | role | location | theme | density\n' +
+      '           | skills | highlights\n' +
+      '<span class="k">value</span>    ::= text | list\n' +
+      '<span class="k">list</span>     ::= value ("," value)*\n' +
+      '<span class="c"># theme: cyan | amber | violet | green</span>\n' +
+      '<span class="c"># density: 0.8 - 1.3 (type scale and spacing)</span>\n' +
+      '<span class="c"># the video\'s stack was PHP + MySQL with PDF export; this</span>\n' +
+      '<span class="c"># previews the layout in the browser and does not print a PDF</span>',
+    defaultCode:
+      'name: Sheldon Menezes\n' +
+      'role: Frontend Developer\n' +
+      'location: Mumbai, India\n' +
+      'theme: cyan\n' +
+      'density: 1.0\n' +
+      'skills: JavaScript, Python, SQL, Git\n' +
+      'highlights: Built a browser prompt-injection playground, Shipped a CTF game in a day, Rebuilt a portfolio site and shipped it on Vercel\n',
+    build: function (ctx) {
+      ctx.host.innerHTML = '<div class="rs"><div class="rs-sheet"></div></div>';
+    },
+    apply: function (code, ctx) {
+      var p = parse(code), d = p.data;
+      var theme = THEMES[(d.theme || 'cyan').toLowerCase()] || THEMES.cyan;
+      var density = Math.min(1.3, Math.max(0.8, parseFloat(d.density) || 1));
+      var skills = list(d.skills);
+      var highlights = list(d.highlights);
+
+      var sheet = ctx.host.querySelector('.rs-sheet');
+      sheet.style.fontSize = (density * 10) + 'px';
+      sheet.style.borderTop = '3px solid ' + theme;
+      sheet.innerHTML =
+        '<p class="rname">' + esc(d.name || 'Your Name') + '</p>' +
+        '<p class="rrole" style="color:' + theme + '">' + esc(d.role || 'Role') +
+        (d.location ? ' · ' + esc(d.location) : '') + '</p>' +
+        '<hr style="border-top-color:' + theme + '">' +
+        (highlights.length ? '<div class="rsec" style="color:' + theme + '">EXPERIENCE</div><ul>' +
+          highlights.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' : '') +
+        (skills.length ? '<div class="rsec" style="color:' + theme + '">SKILLS</div><div class="chips">' +
+          skills.map(function (s) { return '<span style="border-color:' + theme + ';color:' + theme + '">' + esc(s) + '</span>'; }).join('') + '</div>' : '') +
+        '<div class="rsec" style="color:' + theme + '">NOTE</div><p>Rendered from ' +
+        Object.keys(d).length + ' fields. Change a value and the page reflows.</p>';
+
+      sheet.querySelectorAll('p,li,.chips span,.rsec').forEach(function (n) {
+        n.style.lineHeight = (1.5 + (density - 1) * 0.4).toFixed(2);
+      });
+
+      ctx.setFoot([
+        ['fields', Object.keys(d).length],
+        ['theme', (d.theme || 'cyan')],
+        ['density', density.toFixed(2)],
+        ['skills', skills.length],
+        ['highlights', highlights.length],
+        ['skipped lines', p.bad]
+      ]);
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
