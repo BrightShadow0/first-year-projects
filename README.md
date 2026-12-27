@@ -48,11 +48,11 @@ From the same short's list: the Amazon/Flipkart clone with a payment gateway, th
 
 Open `index.html`. That is the whole site.
 
-## Files
+## What is in this repo
 
-- `dist/index.html` — the deployed page: one self-contained file with CSS and JS inlined, no build step, no dependencies.
-- `index.html`, `styles.css`, `js/*.js` — the same page kept readable, one file per panel.
-- `build.js` — inlines the sources into `dist/index.html` (`node build.js`).
-- `test/smoke.js` — jsdom check that every panel renders and every editor changes its build view (`node test/smoke.js`).
+- `index.html` — the entire site in one file: CSS and JavaScript are inlined, so there is no build step, no dependency and nothing to install. This is the file GitHub Pages serves.
+- `README.md` — this file.
+
+The page is deliberately one file so it can be uploaded and served as-is. The readable sources used to build it (one JavaScript file per panel, a stylesheet, a build script and a jsdom smoke test) live outside this repo; the built file is what runs.
 
 Built as a static demo. Nothing on the page sends data anywhere.
